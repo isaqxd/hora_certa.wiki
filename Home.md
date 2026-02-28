@@ -1,0 +1,1 @@
+Bem vindo ao wiki do Hora Certa
