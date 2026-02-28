@@ -1,8 +1,10 @@
-# Documentação do Sistema Hora Certa
+# Hora Certa - Objetivo Geral
 
-Bem-vindo à documentação oficial. Aqui você encontrará as user stories, requisitos e jornadas do usuário.
+O sistema Hora Certa tem como objetivo principal auxiliar instituições de longa permanência e cuidadores de saúde no gerenciamento integrado de cuidados com idosos, proporcionando:
 
-## Índice
-- [Glossário](Glossário)
-- [3. Histórias de Usuário](3.-Histórias-de-Usuário)
-- [Requisitos Não Funcionais](Requisitos-não-funcionais)
+- Cadastro e acompanhamento de pacientes idosos
+- Gestão de agendas e consultas médicas
+- Controle de administração de medicamentos
+- Geração de relatórios para monitoramento da saúde dos idosos
+
+O sistema visa melhorar a qualidade do atendimento, reduzir erros de medicação e otimizar o tempo dos profissionais envolvidos no cuidado diário.
