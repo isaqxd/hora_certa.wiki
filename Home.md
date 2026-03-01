@@ -10,4 +10,4 @@ Bem-vindo à documentação oficial. Aqui você encontrará as user stories, req
 
 
 ## Objetivo Geral
-O sistema Hora Certa tem como objetivo oferecer um sistema intuitivo e acessível que capacite o idoso a gerenciar de forma autônoma e segura sua rotina de saúde, incluindo a administração de medicamentos, agendamento de consultas e manutenção de contatos de emergência, proporcionando tranquilidade para ela e seus familiares através de uma interface simplificada e funcionalidades adaptadas a suas necessidades especiais.
+O sistema Hora Certa tem como objetivo oferecer um sistema intuitivo e acessível que capacite o idoso a gerenciar de forma autônoma e segura sua rotina de saúde, incluindo a administração de medicamentos e manutenção de contatos de emergência, proporcionando tranquilidade para ela e seus familiares através de uma interface simplificada e funcionalidades adaptadas a suas necessidades especiais.
