@@ -7,7 +7,7 @@
 ### Partições de Equivalência — Controle de Acesso
 
 | Índice | Partição      | Descrição                                 | Resultado Esperado               |
-  |--------|---------------|-------------------------------------------|----------------------------------|
+|--------|---------------|-------------------------------------------|----------------------------------|
 | P1     | Sessão Nula   | Usuário sem autenticação                  | Redirecionamento 302 para /login |                                        
 | P2     | Sessão Válida | Usuário autenticado com JSESSIONID válido | Retorno 200 OK com Dashboard     |
 
@@ -24,7 +24,7 @@ GET `/dashboard`
 
 Redirecionamento HTTP 302 para a página de login.
 ***
-**CT02 --- Partição P2: Sessão Válida**
+**CT02 — Partição P2: Sessão Válida**
 
 **Requisição:**
 
@@ -98,7 +98,7 @@ pm.test("API 1 (Sessão Ativa) - Deve permitir acesso com 200 OK", function () {
     pm.expect(pm.response.text()).to.include("Dashboard");
 });
 ```
-
+***
 # Relatório de Execução de Testes — API Dashboard
 
 **Endpoint testado:** GET /dashboard
@@ -120,8 +120,8 @@ Redirecionamento HTTP 302 para /login.
 Location: /login
 
 **Status:** Aprovado
-
-### CT02 --- Sessão Válida
+***
+### CT02 — Sessão Válida
 
 **Resultado esperado:**
 
@@ -141,10 +141,10 @@ HTML contendo a página Dashboard.
 | Total de Testes | Aprovados | Reprovados |
 |-----------------|-----------|------------|
 | 2               | 2         | 0          |
+***
+# Particionamento de Equivalência: POST /pacientes
 
-# Particionamento de Equivalência): POST /pacientes
-
-## Modelagem de Teste de API — Particionamento de Equ—ivalência
+## Modelagem de Teste de API — Particionamento de Equivalência
 
 **Endpoint:** POST /pacientes
 
@@ -174,7 +174,6 @@ tipo=PACIENTE
 
 Retorno 200 OK contendo mensagem de erro de CPF duplicado.
 ***
-
 # Documentação da API — Cadastro de Pacientes
 
 **Endpoint:** POST `/pacientes`
@@ -204,7 +203,7 @@ Content-Type: application/x-www-form-urlencoded
 Body HTML contendo a mensagem:
 
 CPF ou e-mail já cadastrado no sistema.
-
+***
 # Implementação no Postman
 
 POST http://localhost:8080/pacientes
@@ -234,7 +233,7 @@ pm.test("API 2 (RdN01) - Deve tratar requisição e validar CPF duplicado no HTM
     pm.expect(html).to.include(mensagemErroEsperada);
 });
 ```
-
+***
 # Relatório de Execução de Testes — API Cadastro de Pacientes
 
 **Endpoint testado:** POST `/pacientes`
