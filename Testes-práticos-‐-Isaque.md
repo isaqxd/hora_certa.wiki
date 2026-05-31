@@ -220,7 +220,7 @@ cpf: 000.000.000-00
 
 tipo: PACIENTE
 
-### Tests
+### Tests 
 ```javascript
 pm.test("API 2 (RdN01) - Deve tratar requisição e validar CPF duplicado no HTML", function () {
     pm.response.to.have.status(200);
