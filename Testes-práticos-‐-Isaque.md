@@ -1,108 +1,271 @@
-Esta coleção contém testes automatizados para a aplicação web **hora_certa**, com foco em validar dois comportamentos
-centrais do backend utilizando o **Particionamento de Equivalência** como estratégia de teste.
+# (Particionamento de Equivalência): GET /dashboard
 
-### /dashboard — Filtro de Autenticação (AuthFilter)
+## Modelagem de Teste de API — Particionamento de Equivalência
 
-Testa a proteção do `AuthFilter` na rota `/dashboard`, cobrindo duas partições de equivalência:
+**Endpoint:** **GET** `/dashboard`
 
-- **Cenário A – Sessão Nula (Acesso Negado):** Envia uma requisição `GET` sem cookies. Espera um redirecionamento `302`
-  para `/login`, confirmando que usuários não autenticados são bloqueados.
+### Partições de Equivalência — Controle de Acesso
 
-- **Cenário B – Sessão Válida (Acesso Permitido):** Envia uma requisição `GET` com um cookie `JSESSIONID` válido. Espera
-  uma resposta `200 OK` contendo o HTML do Dashboard, confirmando que usuários autenticados têm acesso liberado.
-
-### /pacientes — Regra de Unicidade do CPF (RdN01)
-
-Testa a regra de negócio que impede o cadastro de CPFs duplicados via `POST /pacientes`:
-
-- **pacientes:** Envia uma requisição completa e bem formada com um CPF já cadastrado. Espera uma resposta `200 OK`(
-  redirecionamento de volta ao formulário) sem `HTTP ERROR 500`, e valida que a mensagem de erro do `UsuarioService` é
-  renderizada na resposta HTML.
-
+  |Índice  | Partição         | Descrição                                          |  Resultado Esperado                            |
+  |--------|------------------|----------------------------------------------------|------------------------------------------------|
+  |P1      | Sessão Nula      | Usuário sem autenticação                           | Redirecionamento 302 para /login               |                                        
+  |P2      | Sessão Válida    | Usuário autenticado com JSESSIONID válido          | Retorno 200 OK com Dashboard                   |
 ***
 
-## /dashboard
+**Casos de Teste**
+**CT01 — Partição P1: Sessão Nula**
 
-**Objetivo:** Provar que o `AuthFilter` protege a rota. Uma partição testa o acesso sem estar logado (rejeitado), e a
-outra testa com a sessão ativa (permitido).
+**Requisição:**
 
-### GET Cenário A: Sessão Nula (Acesso Negado)
+GET `/dashboard`
 
-```
-GET | {{baseurl}}/dashboard
-```
+**Resultado esperado:**
 
-### Cenário A: Sessão Nula (Acesso Negado)
+Redirecionamento HTTP 302 para a página de login.
+***
+**CT02 --- Partição P2: Sessão Válida**
 
-- **Método:** `GET`
-- **URL:** `http://localhost:8080/dashboard`
-- **Headers / Body:** Vazios (sem cookies).
-- **Aba "Tests" (Código do Teste):**
+**Requisição:**
 
+GET `/dashboard`
+
+Cookie:
+JSESSIONID=xxxxxxxx
+
+**Resultado esperado:**
+
+Retorno HTTP 200 contendo o HTML do Dashboard.
+***
+# Documentação da API — Dashboard
+
+**Endpoint:** GET `/dashboard`
+
+**Descrição:** Valida o comportamento do AuthFilter responsável por
+proteger o acesso ao Dashboard, permitindo apenas usuários autenticados.
+
+## Requisição
+**Headers**
+
+Cookie: JSESSIONID=
+
+**Respostas**
+
+**302 Found** _Usuário não autenticado._
+
+Header:
+
+Location: /login
+
+**200 OK**
+
+Usuário autenticado.
+
+Body:
+
+HTML contendo a página Dashboard.
+***
+
+# Implementação no Postman
+
+GET http://localhost:8080/dashboard
+
+## Caso de Teste 01 — Sessão Nula
+
+**Tests**
 ```javascript
 pm.test("API 1 (Sessão Nula) - Deve barrar usuário anônimo com 302", function () {
-    pm.response.to.have.status(302);
-    const localRedirecionamento = pm.response.headers.get("Location");
-    pm.expect(localRedirecionamento).to.include("/login");
-})
- ```
+   pm.response.to.have.status(302);
 
-### Cenário B: Sessão Válida (Acesso Permitido)
+   const localRedirecionamento = pm.response.headers.get("Location");
 
+   pm.expect(localRedirecionamento).to.include("/login");
+});
 ```
-GET | {{baseurl}}/dashboard
-```
+## Caso de Teste 02 — Sessão Válida
 
-- **Método:** `GET`
-- **URL:** `http://localhost:8080/dashboard`
-- **Aba "Tests" (Código do Teste):**
-
-JavaScript
-
+**Tests**
 ```javascript
 pm.test("API 1 (Sessão Ativa) - Deve permitir acesso com 200 OK", function () {
-    // Garante que o painel de resultados vai aparecer
-    pm.response.to.have.status(200);
-    // Confirma que o HTML é o do dashboard.jsp
-    pm.expect(pm.response.text()).to.include("Dashboard");
+
+  pm.response.to.have.status(200);
+
+  pm.expect(pm.response.text()).to.include("Dashboard");
 });
- ```
-
-***
-
-## /pacientes
-
-### API 2: POST `/pacientes` (Unicidade do CPF — Particionamento de Equivalência / RdN01)
-
-**Objetivo:** Validar a regra de negócio que impede CPFs duplicados. A partição de teste envia dados completos
-aceitáveis pelo seu UsuarioService.fromParams para evitar erros internos (como o erro 500), mas usando um CPF repetido.
-
-```
-POST | {{baseurl}}/pacientes
 ```
 
-- **Método:** `POST`
-- **URL:** `http://localhost:8080/pacientes`
-- **Body:** selecione **x-www-form-urlencoded** e preencha a tabela exatamente com estas chaves (para alimentar
-  perfeitamente o seu método do Java):
-- **Aba "Tests" (Código do Teste):**
+# Relatório de Execução de Testes — API Dashboard
 
-``` javascript
-pm.test("API 2 (RdN01) - Deve tratar requisição e validar CPF duplicado no HTML", function () {
-    // O servlet intercepta o CPF igual, impede o cadastro e faz o forward (200 OK) voltando para a página
-    pm.response.to.have.status(200);
-    const html = pm.response.text();
-    // Teste de segurança: garante que nenhum parâmetro foi nulo e o erro 500 sumiu
-    pm.expect(html).to.not.include("HTTP ERROR 500");
-    // Valida se o HTML renderizou o texto guardado na variável ${erro} do seu UsuarioService
-    const mensagemErroEsperada = "CPF ou e-mail já cadastrado no sistema.";
-    pm.expect(html).to.include(mensagemErroEsperada);
-});
- ```
-### Query Params:
-| key   | value                   |
-|-------|-------------------------|
-| nome  | Paciente Teste Repetido |
-| email | teste@saude.com         |
-| cpf   | 000.000.000-00          |
-| tipo  | PACIENTE                |
+**Endpoint testado:** GET /dashboard
+
+**Ambiente de testes:** Postman / Localhost
+
+## Casos de Teste e Evidências
+
+### CT01 — Sessão Nula
+
+**Resultado esperado:**
+
+Redirecionamento HTTP 302 para /login.
+
+**Resultado obtido:**
+
+302 Found
+
+Location: /login
+
+**Status:** Aprovado
+
+### CT02 --- Sessão Válida
+
+**Resultado esperado:**
+
+Retorno 200 OK contendo Dashboard.
+
+**Resultado obtido:**
+
+200 OK
+
+HTML contendo a página Dashboard.
+
+**Status:** Aprovado
+
+## Resumo dos Resultados
+  | Total de Testes | Aprovados  | Reprovados |
+  |-----------------|------------|------------|
+  | 2               | 2          |  0         |
+
+
+# Particionamento de Equivalência): POST /pacientes
+
+## Modelagem de Teste de API — Particionamento de Equivalência
+
+**Endpoint:** POST /pacientes
+
+**Payload Format:** application/x-www-form-urlencoded
+
+### Partições de Equivalência --- Regra de Negócio RdN01
+
+  
+  | Índice  | Partição      | Descrição                   | Resultado Esperado                                   |
+  |---------|---------------|-----------------------------|------------------------------------------------------|
+  | P1      | CPF Duplicado | CPF já existente no sistema |  Mensagem "CPF ou  e-mail já cadastrado no sistema." |
+
+## Casos de Teste
+
+### CT01 --- Partição P1: CPF já cadastrado
+
+**Body (Form-Data):**
+
+nome=Paciente Teste Repetido
+
+email=teste@saude.com
+
+cpf=000.000.000-00
+
+tipo=PACIENTE
+
+**Resultado esperado:**
+
+Retorno 200 OK contendo mensagem de erro de CPF duplicado.
+
+# Documentação da API --- Cadastro de Pacientes
+
+**Endpoint:** POST /pacientes
+
+**Descrição:** Valida a regra de negócio responsável por impedir o
+cadastro de pacientes com CPF ou e-mail já existentes no sistema.
+
+## Requisição
+
+### Headers
+
+Content-Type: application/x-www-form-urlencoded
+
+### Body
+
+  -----------------------------------------------------------------------
+  Campo                               Tipo
+  ----------------------------------- -----------------------------------
+  nome                                string
+
+  email                               string
+
+  cpf                                 string
+
+  tipo                                string
+  -----------------------------------------------------------------------
+
+## Respostas
+
+### 200 OK
+
+Body HTML contendo a mensagem:
+
+CPF ou e-mail já cadastrado no sistema.
+
+# Implementação no Postman
+
+POST http://localhost:8080/pacientes
+
+## Caso de Teste 01 --- CPF Duplicado
+
+### Body (x-www-form-urlencoded)
+
+nome: Paciente Teste Repetido
+
+email: teste@saude.com
+
+cpf: 000.000.000-00
+
+tipo: PACIENTE
+
+### Tests
+
+    pm.test("API 2 (RdN01) - Deve tratar requisição e validar CPF duplicado no HTML", function () {
+
+        pm.response.to.have.status(200);
+
+        const html = pm.response.text();
+
+        pm.expect(html).to.not.include("HTTP ERROR 500");
+
+        const mensagemErroEsperada =
+            "CPF ou e-mail já cadastrado no sistema.";
+
+        pm.expect(html).to.include(mensagemErroEsperada);
+    });
+
+# Relatório de Execução de Testes --- API Cadastro de Pacientes
+
+**Endpoint testado:** POST /pacientes
+
+**Ambiente de testes:** Postman / Localhost
+
+**Data de execução:** ***/***/\_\_\_\_
+
+## Casos de Teste e Evidências
+
+### CT01 --- CPF Duplicado
+
+**Resultado esperado:**
+
+Mensagem de erro informando CPF ou e-mail já cadastrado.
+
+**Resultado obtido:**
+
+200 OK
+
+HTML contendo:
+
+CPF ou e-mail já cadastrado no sistema.
+
+**Status:** Aprovado
+
+## Resumo dos Resultados
+
+  -----------------------------------------------------------------------
+  Total de Testes         Aprovados               Reprovados
+  ----------------------- ----------------------- -----------------------
+  1                       1                       0
+
+  -----------------------------------------------------------------------
