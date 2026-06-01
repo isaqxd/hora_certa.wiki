@@ -605,11 +605,11 @@ Geanne Tests                                                          | PASS |
  
 **Arquivos gerados:**
  
-| Arquivo     | Descrição                    |
-| ----------- | ---------------------------- |
-| output.xml  | Resultado bruto da execução  |
-| log.html    | Log detalhado da execução    |
-| report.html | Resumo executivo da execução |
+| Arquivo | Descrição | Link |
+| ------- | --------- | ---- |
+| output.xml | Resultado bruto da execução | [output.xml](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/test-geanne/output.xml) |
+| log.html | Log detalhado da execução | [log.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/test-geanne/log.html) |
+| report.html | Resumo executivo da execução | [report.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/test-geanne/report.html) |
  
 ### Resumo dos Resultados — Interface 1
  
@@ -741,11 +741,13 @@ Geanne Pacientes Tests                                                | PASS |
  
 **Arquivos gerados:**
  
-| Arquivo     | Descrição                    |
-| ----------- | ---------------------------- |
-| output.xml  | Resultado bruto da execução  |
-| log.html    | Log detalhado da execução    |
-| report.html | Resumo executivo da execução |
+| Arquivo | Descrição | Link |
+| ------- | --------- | ---- |
+| output.xml | Resultado bruto da execução | [output.xml](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/test-geanne/output.xml) |
+| log.html | Log detalhado da execução | [log.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/test-geanne/log.html) |
+| report.html | Resumo executivo da execução | [report.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/test-geanne/report.html) |
+ 
+<img width="1264" height="310" alt="image" src="https://github.com/user-attachments/assets/3918545d-6d08-4908-8a93-94dc4cfa807e" />
  
 ### Resumo dos Resultados — Interface 2
  
@@ -753,8 +755,6 @@ Geanne Pacientes Tests                                                | PASS |
 | --------------- | --------- | ---------- |
 | 2               | 2         | 0          |
  
-<img width="1264" height="310" alt="image" src="https://github.com/user-attachments/assets/3918545d-6d08-4908-8a93-94dc4cfa807e" />
-
 ---
  
 # Resumo Geral
