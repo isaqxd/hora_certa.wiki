@@ -1,12 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Testes práticos ‐ Lucas</h1><h2>Identificação</h2><p><strong>Integrante:</strong> Lucas<br><strong>Sistema:</strong> Hora Certa — Sistema de Medicamentos<br><strong>Módulo testado:</strong> Pacientes e Medicamentos<br><strong>Ferramentas utilizadas:</strong> Postman e Robot Framework<br><strong>Tipo de teste:</strong> Testes de API e testes de Interface<br><strong>Técnicas utilizadas:</strong> Particionamento de Equivalência e Tabela de Decisão</p><hr><h2>Objetivo dos testes</h2><p>O objetivo dos testes realizados foi validar os comportamentos definidos para o integrante Lucas na divisão oficial do trabalho, contemplando dois testes de API e dois testes de interface.</p><p>Os testes de API foram executados no Postman, enquanto os testes de interface foram automatizados com Robot Framework, utilizando SeleniumLibrary.</p><p>O escopo de testes do integrante Lucas foi composto pelos seguintes itens:</p>
-Tipo | Funcionalidade | Técnica
--- | -- | --
-API | GET /pacientes/desativar?id=X | Particionamento de Equivalência
-API | GET /medicamentos/editar?id=X | Tabela de Decisão
-Interface | Tela de Lista de Pacientes | Particionamento de Equivalência
-Interface | Tela de Edição de Medicamento | Tabela de Decisão
+<!--StartFragment--><html><head></head><body><h1>Testes práticos ‐ Lucas</h1><p><strong>Integrante:</strong> Lucas<br><strong>Sistema:</strong> Hora Certa — Sistema de Medicamentos<br><strong>Módulo testado:</strong> Pacientes e Medicamentos<br><strong>Ferramentas utilizadas:</strong> Postman e Robot Framework<br><strong>Tipo de teste:</strong> Testes de API e testes de Interface<br><strong>Técnicas utilizadas:</strong> Particionamento de Equivalência e Tabela de Decisão</p><hr><h2>Objetivo dos testes</h2><p>Os testes de API foram executados no Postman, enquanto os testes de interface foram automatizados com Robot Framework, utilizando SeleniumLibrary.</p><p>O escopo de testes foi composto pelos seguintes itens:</p>
 
 ---
 
@@ -24,7 +18,7 @@ Interface | Tela de Edição de Medicamento | Tabela de Decisão
 
 ## Pré-condição — Login no sistema
 
-Antes da execução dos testes de API específicos do integrante Lucas, foi realizado o login no sistema por meio do Postman, pois os endpoints testados exigem autenticação.
+Antes da execução dos testes de API específicos, foi realizado o login no sistema por meio do Postman, pois os endpoints testados exigem autenticação.
 
 ### Endpoint
 
@@ -32,7 +26,7 @@ Antes da execução dos testes de API específicos do integrante Lucas, foi real
 POST /login
 ```
 
-### Body utilizado
+### Body utilizado (Payload)
 
 Tipo:
 
@@ -44,8 +38,8 @@ x-www-form-urlencoded
 
 | Campo         | Valor                                     |
 | ------------- | ----------------------------------------- |
-| identificador | [[admin@saude.com](mailto:admin@saude.com)](mailto:admin@saude.com) |
-| senha         | Senha válida do administrador             |
+| identificador | [admin@saude.com] |
+| senha         | Senha válida do administrador          |
 
 ### Resultado obtido
 
@@ -113,14 +107,25 @@ INATIVO
 
 ---
 
-## Evidência
-
-Adicionar print do Postman ou da tela do sistema após a desativação:
-
-```markdown
-![Evidência API - Desativar Paciente](CAMINHO_DA_IMAGEM)
+## Evidência - ID INVÁLIDO
 ```
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1" />
+    <title>Error 500 java.lang.NumberFormatException: For input string: &quot;&quot;</title>
+</head>
 
+<body>
+    <h2>HTTP ERROR 500 java.lang.NumberFormatException: For input string: &quot;&quot;</h2>
+    <table>
+        <tr>
+            <th>URI:</th>
+            <td>/pacientes/desativar</td>
+        </tr>
+        <tr>
+            <th>STATUS:</th>
+            <td>500</td>
+        </tr>
+```
 ---
 
 ## Conclusão do teste de API 1
@@ -180,15 +185,18 @@ GET http://localhost:8080/medicamentos/editar?id=999999
 
 ---
 
-## Evidência
-
-Adicionar prints dos testes realizados no Postman:
-
-```markdown
-![Evidência API - Editar Medicamento ID Válido](CAMINHO_DA_IMAGEM)
-
-![Evidência API - Editar Medicamento ID Inválido](CAMINHO_DA_IMAGEM)
+## Evidência -
 ```
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Medicamento</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+```
+
+
 
 ---
 
@@ -281,12 +289,8 @@ UI-LUCAS-01 - Deve Disparar Confirm Ao Clicar Em Desativar Pacient... | PASS |
 ---
 
 ## Evidência
+<img width="577" height="51" alt="image" src="https://github.com/user-attachments/assets/c2ea5d98-e870-47f7-9231-db00221364b9" />
 
-Adicionar print do terminal ou do relatório do Robot Framework:
-
-```markdown
-![Evidência UI - Lista de Pacientes](CAMINHO_DA_IMAGEM)
-```
 
 ---
 
@@ -473,7 +477,7 @@ report.html
 Adicionar print do terminal ou do relatório HTML:
 
 ```markdown
-![Resultado Robot Framework](CAMINHO_DA_IMAGEM)
+<img width="998" height="286" alt="image" src="https://github.com/user-attachments/assets/77fa1a45-0ff2-474d-8584-f561e2dd2358" />
 ```
 
 ---
@@ -492,11 +496,7 @@ Adicionar print do terminal ou do relatório HTML:
 
 # Conclusão
 
-Os testes atribuídos ao integrante Lucas foram executados com sucesso, contemplando tanto a camada de API quanto a camada de interface do sistema **Hora Certa — Sistema de Medicamentos**.
-
-Na API, foi validado o endpoint de desativação de paciente utilizando Particionamento de Equivalência, considerando entradas válidas e inválidas para o parâmetro `id`. Também foi validado o endpoint de edição de medicamento utilizando Tabela de Decisão, contemplando ID válido, ID vazio, ID textual e ID inexistente.
-
-Na interface, o Robot Framework validou a ação de desativação de paciente ativo na tela de listagem e o comportamento do formulário de edição de medicamento, incluindo edição válida e validação de erro para data final anterior à data inicial.
+Os testes atribuídos foram executados com sucesso, contemplando tanto a camada de API quanto a camada de interface do sistema **Hora Certa — Sistema de Medicamentos**.
 
 Ao final da execução, todos os testes de interface automatizados foram aprovados:
 
@@ -504,4 +504,3 @@ Ao final da execução, todos os testes de interface automatizados foram aprovad
 4 tests, 4 passed, 0 failed
 ```
 
-Dessa forma, conclui-se que os testes definidos para o integrante Lucas foram realizados e aprovados conforme o escopo estabelecido para o trabalho.
