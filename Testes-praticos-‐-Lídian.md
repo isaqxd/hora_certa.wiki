@@ -71,6 +71,11 @@ Falhou
 
 Durante a execução dos testes do endpoint /pacientes/ativar, observou-se que tanto para um ID válido quanto para um ID inválido o sistema retornou Status HTTP 200 OK e exibiu a tela de login. Dessa forma, não foi possível validar o comportamento esperado da funcionalidade de ativação de pacientes. O resultado indica que a execução da funcionalidade pode estar condicionada à autenticação da sessão do usuário.
 
+### **Evidência - CT01 — ID válido**
+<img width="766" height="759" alt="image" src="https://github.com/user-attachments/assets/601fe634-697d-4df8-b1ae-0810025b8ce0" />
+
+### **Evidência - CT02 — ID inválido**
+<img width="660" height="685" alt="image" src="https://github.com/user-attachments/assets/6df16849-c61e-4351-a0de-9d6a77677cae" />
 
 ## **Ativar Paciente**
 
@@ -145,6 +150,8 @@ Falhou
 
 Resposta HTML contendo:
 
+### **Evidências **
+<img width="1044" height="1080" alt="image" src="https://github.com/user-attachments/assets/7beb220a-35eb-43ae-aff2-e7af2893267d" />
 
 # **API 2 - Excluir Medicamento (Particionamento de Equivalência)**
 
@@ -217,6 +224,11 @@ Falhou
 
 Durante a execução dos testes do endpoint /medicamentos/excluir, observou-se que tanto para um ID válido quanto para um ID inválido o sistema retornou Status HTTP 200 OK e exibiu a tela de login. Dessa forma, não foi possível validar o comportamento esperado da funcionalidade de exclusão de medicamentos. O resultado indica que a execução da funcionalidade pode estar condicionada à autenticação da sessão do usuário.
 
+### **Evidências - CT01 — ID válido**
+<img width="764" height="741" alt="image" src="https://github.com/user-attachments/assets/58f5e90e-bbf9-417c-91b0-70db8caf0af5" />
+
+### **Evidências - CT02 — ID inválido**
+<img width="723" height="748" alt="image" src="https://github.com/user-attachments/assets/5f894907-cb6f-4367-943c-f84274bdd2a3" />
 
 
 # **UI 1 - Lista de Pacientes (Tabela de Decisão)**
