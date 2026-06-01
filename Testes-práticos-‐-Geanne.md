@@ -753,6 +753,8 @@ Geanne Pacientes Tests                                                | PASS |
 | --------------- | --------- | ---------- |
 | 2               | 2         | 0          |
  
+<img width="1264" height="310" alt="image" src="https://github.com/user-attachments/assets/3918545d-6d08-4908-8a93-94dc4cfa807e" />
+
 ---
  
 # Resumo Geral
