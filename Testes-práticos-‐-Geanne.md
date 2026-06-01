@@ -523,6 +523,8 @@ O campo nome tem limite mínimo de **3** caracteres.
  
 **Status:** ✅ Aprovado
  
+<img width="2582" height="836" alt="image" src="https://github.com/user-attachments/assets/27fe39f4-5ea3-40ed-82de-ed35519239a8" />
+
 ---
  
 ## Implementação — Robot Framework
