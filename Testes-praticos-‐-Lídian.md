@@ -347,3 +347,6 @@ Resultado esperado:
 ### **Status**
 
 Passou  
+
+
+# Documentação dos Testes (Robot Framework)
