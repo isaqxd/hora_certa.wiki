@@ -859,7 +859,4 @@ robot novo_paciente.robot
 |-----------------|-----------|------------|
 | 4 | 4 | 0 |
 
-### Conclusão
-
-Os testes automatizados executados utilizando Robot Framework e SeleniumLibrary apresentaram total conformidade com o comportamento esperado do formulário de novo cadastro. O Robot Framework conseguiu selecionar corretamente cada opção do `<select id="tipo">` usando `Select From List By Value`, e o `UsuarioService` converteu corretamente cada valor via `TipoUsuario.valueOf(tipo)`, confirmando a integridade do fluxo de cadastro para todos os perfis de usuário.
 
