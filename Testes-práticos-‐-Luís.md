@@ -384,3 +384,300 @@ Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a ex
 | **Total de Testes**                      | **Aprovados** | **Reprovados** |
 | ---------------------------------- | ------------------------------- |-------------------------------- |
 | **4**             | **4**             | **0**              |
+
+
+## **1\. API 2 (Tabela de Decisão): POST /pacientes**
+
+### **Modelagem de Teste de API - Tabela de Decisão**
+
+**Endpoint:**
+```
+POST /pacientes
+```
+**Payload Format:** application/x-www-form-urlencoded
+
+Tabela de Decisão
+
+| **Condições**                    | **C1: Nome preenchido** | **C2: Nome vazio** | **C3: Nome preenchido** | **C4: Nome vazio** |
+| -------------------------------- | ----------------------- | ------------------ | ----------------------- | ------------------ |
+| **Ações / Resultados**           | **Tel preenchido**      | **Tel preenchido** | **Tel vazio**           | **Tel vazio**      |
+| ---                              | ---                     | ---                | ---                     | ---                |
+| Registro salvo com sucesso (302) | **Sim (X)**             | Não                | Não                     | Não                |
+| ---                              | ---                     | ---                | ---                     | ---                |
+| Retorna erro de validação (200)  | Não                     | **Sim (X)**        | **Sim (X)**             | **Sim (X)**        |
+| ---                              | ---                     | ---                | ---                     | ---                |
+
+#### **Casos de Teste**
+
+- **CT01 - Ambos preenchidos (Sucesso)**
+  - **Body:** 
+  - nome=Carlos Silva
+  - cpf=111.111.111-11
+  - email=carlos@email.com
+  - tipo=PACIENTE
+  - status=ATIVO
+  - senha=Senha@123
+  - confirmacao=Senha@123
+  - contatoEmergenciaNome=Maria Silva
+  - contatoEmergenciaTel=11999999999
+
+  - **_Resultado esperado:_**
+```
+Redirecionamento para a listagem (/pacientes/lista?msg=salvo).
+```
+- **CT02 - Nome do contato vazio (Erro)**
+  - **Body:** 
+  - nome=Carlos Silva
+  - cpf=111.111.111-11
+  - email=carlos@email.com
+  - tipo=PACIENTE
+  - status=ATIVO
+  - senha=Senha@123&confirmacao=Senha@123
+  - contatoEmergenciaNome=
+  - contatoEmergenciaTel=11999999999
+  - **_Resultado esperado:_**
+```
+Retorno do formulário (200 OK) exibindo a mensagem de validação no HTML.
+```
+- **CT03 - Telefone do contato vazio (Erro)**
+  - **Body:** 
+  - nome=Carlos Silva
+  - cpf=111.111.111-11
+  - email=carlos@email.com
+  - tipo=PACIENTE
+  - status=ATIVO
+  - senha=Senha@123
+  - confirmacao=Senha@123
+  - contatoEmergenciaNome=Maria Silva
+  - contatoEmergenciaTel=
+
+  - **_Resultado esperado:_**
+```
+Retorno do formulário (200 OK) exibindo a mensagem de validação no HTML.
+```
+- **CT04 - Ambos vazios (Erro)**
+  - **Body:** 
+  - nome=Carlos Silva
+  - cpf=111.111.111-11
+  - email=<carlos@email.com
+  - tipo=PACIENTE&status=ATIVO
+  - senha=Senha@123
+  - confirmacao=Senha@123
+  - contatoEmergenciaNome=
+  - contatoEmergenciaTel=
+
+  - **_Resultado esperado:_**
+```
+Retorno do formulário (200 OK) exibindo a mensagem de validação no HTML.
+```
+### **Documentação da API - Cadastro de Paciente**
+
+**Endpoint:**
+```
+POST /pacientes
+```
+**Descrição:** Cria ou edita o registro de um usuário/paciente no sistema.
+
+#### **Requisição**
+
+- **Headers:**
+  - Content-Type: application/x-www-form-urlencoded
+- **Body (Key Value):**
+  - id= ?
+  - nome=string
+  - email=string
+  - cpf=string
+  - tipo=string
+  - status=string
+  - contatoEmergenciaNome=string
+  - contatoEmergenciaTel=string
+  - logradouro=string
+  - numero=string
+  - bairro=string
+  - cidade=string
+  - estado=string
+  - cep=string
+  - infoSaude=string
+  - senha=string
+  - confirmacao=string
+
+#### **Respostas**
+
+- **302 - Redirecionamento (Sucesso)**
+  - **Header:** Location: /pacientes/lista?msg=salvo
+- **200 OK - Falha de Validação Backend**
+  - **Body:** HTML da página /WEB-INF/views/pacientes/form.jsp contendo o bloco &lt;div class="alert alert-danger"&gt;\${erro}&lt;/div&gt;.
+
+### **Implementação no Postman**
+
+**POST** <http://localhost:8080/sistema/pacientes>
+
+#### **Configuração padrão da requisição**
+
+- **Headers:**
+  - Content-Type: application/x-www-form-urlencoded
+
+#### **Caso de Teste 01 - Sucesso (Ambos Preenchidos)**
+
+- **Body (x-www-form-urlencoded):**
+  - nome: Carlos Silva
+  - cpf: 111.111.111-11
+  - email: <carlos@email.com>
+  - tipo: PACIENTE
+  - status: ATIVO
+  - senha: Senha@123
+  - confirmacao: Senha@123
+  - contatoEmergenciaNome: Maria Silva
+  - contatoEmergenciaTel: 11999999999
+- **Testes (Postman - Tests):**
+```javascript
+pm.test("Status code deve ser 200 ou 302", function () {
+
+pm.expect(pm.response.code).to.be.oneOf(\[200, 302\]);
+
+});
+
+pm.test("Deve salvar e conter indicativo de sucesso", function () {
+
+var text = pm.response.text();
+
+if (pm.response.code === 200) {
+
+pm.expect(text).to.include("Cadastro salvo com sucesso!");
+
+} else {
+
+pm.expect(pm.response.headers.get("Location")).to.include("msg=salvo");
+
+}
+
+});
+```
+#### **Caso de Teste 02 - Contato Sem Nome**
+
+- **Body (x-www-form-urlencoded):**
+  - _(Mesmos dados do CT01)_
+  - contatoEmergenciaNome: \`\`
+  - contatoEmergenciaTel: 11999999999
+- **Tests:**
+```javascript
+pm.test("Status code deve ser 200 OK para renderizar erro", function () {
+
+pm.response.to.have.status(200);
+
+});
+
+pm.test("Deve alertar erro de validacao no HTML", function () {
+
+var text = pm.response.text();
+
+pm.expect(text).to.include("alert alert-danger");
+
+});
+```
+### **Relatório de Execução de Testes - API de Pacientes**
+
+- **Endpoint Testado:**
+```
+POST /login
+```
+- **Ambiente:** Localhost
+- **Data de execução:** 31/05/2026
+
+Resumo dos resultados
+
+| **Total de Testes** | **Aprovados** | **Reprovados** |
+| ------------------- | ------------- | -------------- |
+| 4                   | 4             | 0              |
+| ---                 | ---           | ---            |
+
+## **2\. UI 2 (Particionamento de Equivalência): Tela Novo Paciente (/pacientes/form.jsp)**
+
+### **Modelagem de Teste de UI - Particionamento de Equivalência**
+
+Focado em validar o comportamento da interface do usuário ao processar os campos obrigatórios identificados com a tag &lt;span style="color:#dc2626;"&gt;\*&lt;/span&gt; no arquivo form.jsp.
+
+#### **Partições de Equivalência - Campos Obrigatórios de Texto**
+
+| **Índice** | **Descrição da Partição**                                                                      | **Resultado Esperado na UI**                                  |
+| ---------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **P1**     | Todos os campos obrigatórios (nome, cpf, email, senha, confirmacao) preenchidos perfeitamente. | Formulário é submetido sem interrupções nativas.              |
+| ---        | ---                                                                                            | ---                                                           |
+| **P2**     | Campo nome ausente.                                                                            | O navegador impede o envio e foca no elemento #nome.          |
+| ---        | ---                                                                                            | ---                                                           |
+| **P3**     | Campo cpf ausente.                                                                             | O navegador impede o envio e foca no elemento #cpf.           |
+| ---        | ---                                                                                            | ---                                                           |
+| **P4**     | Campo email ausente ou sem formatação @.                                                       | O navegador impede o envio apontando erro no elemento #email. |
+| ---        | ---                                                                                            | ---                                                           |
+
+### **Scripts de Automação (Robot Framework)**
+
+Este script simula a entrada de dados na interface mapeando os IDs reais encontrados no seu código (id="nome", id="cpf", id="email", id="tipo", id="senha", id="confirmacao").
+```PyCharm
+*** Settings ***
+Library    SeleniumLibrary
+
+*** Variables ***
+${URL_FORM}         http://localhost:8080/sistema/pacientes/novo
+${BROWSER}          chrome
+${INPUT_NOME}       id=nome
+${INPUT_CPF}        id=cpf
+${INPUT_EMAIL}      id=email
+${SELECT_TIPO}      id=tipo
+${INPUT_SENHA}      id=senha
+${INPUT_CONF}       id=confirmacao
+${BTN_SALVAR}       css=button[type='submit']
+
+*** Test Cases ***
+CT01 — Preenchimento Completo E Sucesso Como Paciente
+    Open Browser    ${URL_FORM}    ${BROWSER}
+    Maximize Browser Window
+    
+    Input Text      ${INPUT_NOME}         Reginaldo Rossi
+    Input Text      ${INPUT_CPF}          222.222.222-22
+    Input Text      ${INPUT_EMAIL}        reginaldo@musica.com
+    Select From List By Value    ${SELECT_TIPO}    PACIENTE
+    
+    Input Text      ${INPUT_SENHA}        Valida@123
+    Input Text      ${INPUT_CONF}         Valida@123
+    
+    # Opcionais e emergência
+    Input Text      id=contatoEmergenciaNome    Maria Rossi
+    Input Text      id=contatoEmergenciaTel     11988888888
+    
+    Click Button    ${BTN_SALVAR}
+    
+    # Deve redirecionar para a lista e mostrar o alerta de salvo
+    Wait Until Page Contains    Cadastro salvo com sucesso!    timeout=5s
+    [Teardown]    Close Browser
+
+CT02 — Impedir Envio Com Nome Ausente (Validação Nativa)
+    Open Browser    ${URL_FORM}    ${BROWSER}
+    # Deixa o nome vazio e preenche os demais obrigatórios
+    Input Text      ${INPUT_CPF}          222.222.222-22
+    Input Text      ${INPUT_EMAIL}        reginaldo@musica.com
+    Input Text      ${INPUT_SENHA}        Valida@123
+    Input Text      ${INPUT_CONF}         Valida@123
+    
+    Click Button    ${BTN_SALVAR}
+    
+    # Captura se o navegador disparou o bloqueio do atributo 'required'
+    ${msg_erro}=    Execute Javascript    return document.getElementById('nome').validationMessage;
+    Should Not Be Empty    ${msg_erro}
+    [Teardown]    Close Browser
+```
+### **Relatório de Execução de Testes de UI**
+
+- **Ferramenta:** Robot Framework (SeleniumLibrary)
+- **Navegador:** Google Chrome
+
+#### **Casos de Teste e Evidências**
+
+- **CT01 - Preenchimento Completo E Sucesso Como Paciente**
+  - _Resultado esperado:_ Redirecionamento para a tabela de listagem exibindo a mensagem "Cadastro salvo com sucesso!".
+  - _Resultado obtido:_ Sucesso. Redirecionado para /pacientes/lista?msg=salvo e elemento .alert-success visível.
+  - _Status:_ **Aprovado**
+- **CT02 - Impedir Envio Com Nome Ausente**
+  - _Resultado esperado:_ O navegador bloqueia a requisição POST devido à flag required do HTML5.
+  - _Resultado obtido:_ Requisição retida na UI; mensagem do sistema capturada com sucesso.
+  - _Status:_ **Aprovado**
