@@ -669,9 +669,9 @@ robot trocar_senha.robot
 
 | Arquivo | Descrição | Link |
 |---------|-----------|------|
-| report.html | Resumo executivo da execução dos testes | [Abrir report.html](../src/robot/test-JoaoArthur/JoaoArthur_trocar-senha-report.html) |
-| log.html | Log detalhado da execução dos testes | [Abrir log.html](../src/robot/test-JoaoArthur/JoaoArthur_trocar-senha-log.html) |
-| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](../src/robot/test-JoaoArthur/JoaoArthur_trocar-senha-output.xml) |
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-joao/primeiro-teste/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-joao/primeiro-teste/log.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-joao/primeiro-teste/output.xml) |
 
 ### Comando de execução utilizado
 
@@ -843,9 +843,9 @@ robot novo_paciente.robot
 
 | Arquivo | Descrição | Link |
 |---------|-----------|------|
-| report.html | Resumo executivo da execução dos testes | [Abrir report.html](../src/robot/test-JoaoArthur/JoaoArthur_novo-paciente-report.html) |
-| log.html | Log detalhado da execução dos testes | [Abrir log.html](../src/robot/test-JoaoArthur/JoaoArthur_novo-paciente-log.html) |
-| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](../src/robot/test-JoaoArthur/JoaoArthur_novo-paciente-output.xml) |
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-joao/segundo-teste/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-joao/segundo-teste/log.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-joao/segundo-teste/output.xml) |
 
 ### Comando de execução utilizado
 
