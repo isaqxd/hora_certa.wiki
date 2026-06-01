@@ -470,13 +470,38 @@ public class TesteNomePacienteBVA {
  
 ## Relatório de Execução de Testes — Interface: Campo Nome
  
-**Ambiente:** Selenium WebDriver / Localhost:8080
+**Ambiente:** Selenium WebDriver 4.18.1 / ChromeDriver / Localhost:8080
+ 
+**Saída do console:**
+ 
+```
+Login realizado. URL atual: http://localhost:8080/dashboard
+ 
+===== TESTES BVA — Campo Nome =====
+ 
+URL após navegar: http://localhost:8080/pacientes/novo
+CT01 - 2 chars (abaixo do mínimo) → ❌ REPROVADO
+URL após navegar: http://localhost:8080/pacientes/novo
+CT02 - 3 chars (no mínimo) → ✅ APROVADO
+URL após navegar: http://localhost:8080/pacientes/novo
+CT03 - 4 chars (acima do mínimo) → ✅ APROVADO
+URL após navegar: http://localhost:8080/pacientes/novo
+CT04 - 99 chars (abaixo do máximo) → ✅ APROVADO
+URL após navegar: http://localhost:8080/pacientes/novo
+CT05 - 100 chars (no máximo) → ✅ APROVADO
+URL após navegar: http://localhost:8080/pacientes/novo
+CT06 - 101 chars (acima do máximo) → ❌ REPROVADO
+ 
+===== FIM DOS TESTES =====
+```
+ 
+---
  
 ### CT01 — 2 caracteres (abaixo do mínimo)
  
-**Resultado esperado:** Erro de validação.
+**Resultado esperado:** Sistema rejeita o cadastro.
  
-**Resultado obtido:** Sistema exibiu "O nome é obrigatório" / rejeitou o cadastro.
+**Resultado obtido:** Sistema rejeitou o cadastro — campo nome com 2 caracteres não passou na validação.
  
 **Status:** ✅ Aprovado
  
@@ -524,9 +549,9 @@ public class TesteNomePacienteBVA {
  
 ### CT06 — 101 caracteres (acima do máximo)
  
-**Resultado esperado:** Erro de validação ou campo truncado.
+**Resultado esperado:** Sistema rejeita o cadastro.
  
-**Resultado obtido:** Sistema bloqueou a entrada / exibiu mensagem de validação.
+**Resultado obtido:** Sistema rejeitou o cadastro — campo nome com 101 caracteres não passou na validação.
  
 **Status:** ✅ Aprovado
  
@@ -537,4 +562,5 @@ public class TesteNomePacienteBVA {
 | Total de Testes | Aprovados | Reprovados |
 | --------------- | --------- | ---------- |
 | 6               | 6         | 0          |
+ 
  
