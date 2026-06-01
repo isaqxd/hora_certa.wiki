@@ -529,4 +529,155 @@ robot web_teste_medicamentos.robot
 - `output.xml` — Resultado bruto
 
 
+# Suite: Testes Web - Pacientes
+
+## Casos de Teste
+
+- **CT01 — Validação do Nome Obrigatório**
+  - Entradas: Nome=(vazio), CPF=010.234.567-89, Data de Nascimento=1990-01-01
+  - Resultado Esperado: Bloquear cadastro e exibir alerta para preencher o nome.
+
+- **CT02 — Validação do CPF Obrigatório**
+  - Entradas: Nome=João Silva, CPF=(vazio), Data de Nascimento=1990-01-01
+  - Resultado Esperado: Bloquear cadastro e exibir alerta para preencher o CPF.
+
+- **CT03 — Validação da Data de Nascimento Obrigatória**
+  - Entradas: Nome=João Silva, CPF=010.234.567-89, Data de Nascimento=(vazio)
+  - Resultado Esperado: Bloquear cadastro e exibir alerta para preencher a data de nascimento.
+
+- **CT04 — Cadastro de Paciente com Sucesso**
+  - Entradas: Nome=João Silva, CPF=010.234.567-89, Data de Nascimento=1990-01-01
+  - Resultado Esperado: Cadastro realizado com sucesso e redirecionamento para a listagem de pacientes.
+
+- **CT05 — Listagem de Pacientes**
+  - Pré-condição: Usuário autenticado.
+  - Resultado Esperado: Ao acessar `/pacientes/lista`, a tabela de pacientes é exibida.
+
+---
+
+## Implementação (Robot Framework + SeleniumLibrary)
+
+Arquivo de suíte: `web_teste_pacientes.robot`
+
+```robot
+*** Settings ***
+Library    SeleniumLibrary
+Suite Setup    Login If Needed
+Test Setup     Acessar Formulário De Novo Paciente
+Suite Teardown    Fechar O Navegador Completo
+
+*** Variables ***
+${URL_LOGIN}       http://localhost:8080/login
+${URL_NOVO_PAC}    http://localhost:8080/pacientes/novo
+${URL_LISTA_PAC}   http://localhost:8080/pacientes/lista
+${BROWSER}         chrome
+
+# Credenciais de teste (alterar antes de rodar ou passar via --variable)
+${TEST_USER}       MASKED_ADMIN
+${TEST_PASS}       MASKED_PASS
+
+# Login
+${LOGIN_IDENT}     id=identificador
+${LOGIN_SENHA}     id=senha
+${BOTAO_ENTRAR}    css=button[type="submit"]
+
+# Formulário de Pacientes
+${INPUT_NOME}      id=nome
+${INPUT_CPF}       id=cpf
+${INPUT_DATA_NASC} id=dataNascimento
+${BOTAO_SALVAR}    css=button[type="submit"]
+${TABELA_PACIENTES} xpath=//table[@id="tabela-pacientes"]
+
+*** Test Cases ***
+CT01 Deve validar nome obrigatório via HTML5
+    Input Text    ${INPUT_NOME}    ${EMPTY}
+    Input Text    ${INPUT_CPF}     010.234.567-89
+    Input Text    ${INPUT_DATA_NASC}    1990-01-01
+    Click Button    ${BOTAO_SALVAR}
+    ${bloqueado}=    Execute Javascript    return document.getElementById('nome').validity.valueMissing;
+    Should Be True    ${bloqueado}
+
+CT02 Deve validar CPF obrigatório via HTML5
+    Input Text    ${INPUT_NOME}    João Silva
+    Input Text    ${INPUT_CPF}     ${EMPTY}
+    Input Text    ${INPUT_DATA_NASC}    1990-01-01
+    Click Button    ${BOTAO_SALVAR}
+    ${bloqueado}=    Execute Javascript    return document.getElementById('cpf').validity.valueMissing;
+    Should Be True    ${bloqueado}
+
+CT03 Deve validar data de nascimento obrigatória via HTML5
+    Input Text    ${INPUT_NOME}    João Silva
+    Input Text    ${INPUT_CPF}     010.234.567-89
+    Input Text    ${INPUT_DATA_NASC}    ${EMPTY}
+    Click Button    ${BOTAO_SALVAR}
+    ${bloqueado}=    Execute Javascript    return document.getElementById('dataNascimento').validity.valueMissing;
+    Should Be True    ${bloqueado}
+
+CT04 Deve cadastrar paciente com sucesso
+    Input Text    ${INPUT_NOME}    João Silva
+    Input Text    ${INPUT_CPF}     010.234.567-89
+    Input Text    ${INPUT_DATA_NASC}    1990-01-01
+    Quando solicitar o salvamento
+    Então o sistema deve redirecionar para a listagem geral
+
+CT05 Deve exibir a tabela de pacientes na listagem
+    Go To    ${URL_LISTA_PAC}
+    Page Should Contain Element    ${TABELA_PACIENTES}
+
+*** Keywords ***
+Login If Needed
+    Run Keyword If    '${TEST_USER}'=='MASKED_ADMIN' or '${TEST_PASS}'=='MASKED_PASS'    Fail    Configure TEST_USER and TEST_PASS variables before running the suite.
+    Open Browser    ${URL_LOGIN}    ${BROWSER}
+    Maximize Browser Window
+    Input Text      ${LOGIN_IDENT}    ${TEST_USER}
+    Input Password  ${LOGIN_SENHA}    ${TEST_PASS}
+    Click Button    ${BOTAO_ENTRAR}
+    Sleep 2s
+    Location Should Contain    /dashboard
+
+Acessar Formulário De Novo Paciente
+    Go To    ${URL_NOVO_PAC}
+
+Quando solicitar o salvamento
+    Click Button    ${BOTAO_SALVAR}
+
+Então o sistema deve redirecionar para a listagem geral
+    Location Should Contain    /pacientes/lista
+
+Fechar O Navegador Completo
+    Close Browser
+```
+
+---
+
+## Execução dos Testes
+
+- Comando utilizado:
+
+```powershell
+robot web_teste_pacientes.robot
+```
+
+- Resultado da execução (exemplo):
+
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|---|---:|---|---:|
+| CT01 - Nome Vazio | Navegador intercepta e marca campo `nome` como obrigatório | Navegador exibiu alerta nativo no campo `nome` | Aprovado |
+| CT02 - CPF Vazio | Navegador intercepta e marca campo `cpf` como obrigatório | Navegador exibiu alerta nativo no campo `cpf` | Aprovado |
+| CT03 - Data Nascimento Vazia | Navegador intercepta e marca campo `dataNascimento` como obrigatório | Navegador exibiu alerta nativo no campo `dataNascimento` | Aprovado |
+| CT04 - Sucesso | Cadastro realizado; redireciona para listagem | Cadastro processado e URL alterada para listagem | Aprovado |
+| CT05 - Listagem | A página de listagem exibe a tabela de pacientes | Tabela exibida corretamente | Aprovado |
+
+- Resumo:
+  - Total de testes: 5
+  - Aprovados: 5
+  - Reprovados: 0
+
+## Evidências
+- `report.html` — Resumo executivo da execução
+- `log.html` — Log detalhado
+- `output.xml` — Resultado bruto
+
+---
+
 
