@@ -376,23 +376,5 @@ Passou
   - **CT01 Pacientes Com Login Correto**
     - Ações: abrir `${LOGIN_URL}` → inserir `identificador` e `senha` → clicar em submit → navegar para `${PACIENTES_URL}` → verificar `Location` contém `pacientes` → fechar navegador
 
-**Como usar este documento na wiki**
-- Opção 1 — Colar conteúdo: abra `ROBOT_DOC.md` e cole o conteúdo numa nova página Markdown da wiki.
-- Opção 2 — Upload de arquivo: se a wiki permite upload de arquivos, faça upload do arquivo `ROBOT_DOC.md` e vincule-o onde desejar.
-
-**Observações e recomendações**
-- **Logs e evidências:** para resultados e screenshots use o arquivo [report.html](report.html#L1) e `log.html` gerados pelo Robot Framework.
-- **Credenciais:** o arquivo `teste/pacientes.robot` contém uma senha de teste (`K539167@`). Remova ou anote que é credencial de teste antes de publicar.
-- **Sugestão:** incluir uma seção de `How to run` com comandos (ex.: `robot -d output teste/`) se desejar que a wiki também explique como gerar os relatórios.
-
-**Exemplo rápido: comando para executar os testes**
-
-```powershell
-cd caminho/para/robot-tests
-robot -d output teste/
-```
-
----
-Gerado automaticamente a partir dos arquivos do repositório. Ajustes manuais podem ser feitos na wiki após a importação.
 
 
