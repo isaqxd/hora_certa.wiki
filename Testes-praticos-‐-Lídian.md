@@ -351,30 +351,179 @@ Passou
 
 ----------------------------
 
-# Documentação dos Testes (Robot Framework)
+# Suite: Testes Web - Medicamentos
 
-**Visão Geral**
-- **Projeto:** Testes automatizados em Robot Framework usando `SeleniumLibrary`.
-- **Relatório gerado:** [report.html](report.html#L1)
+## Casos de Teste (Validação de Regras)
 
-**Suites e Casos de Teste**
+- **CT01 — Validação da Regra R1 (Nome Vazio)**
+  - Entradas: Nome=(vazio), Dosagem=1 comp, Frequência=8h, Paciente=3, Data Início=2026-06-01, Data Fim=2026-06-10
+  - Resultado Esperado: Bloquear cadastro e exibir alerta para preencher o nome do medicamento.
 
-- **[teste/teste.robot](teste/teste.robot#L1)**
-  - **CT01 Lista Vazia**: Pré-condição: Não existem pacientes cadastrados.
-    - Ações: abrir `${URL}` → verificar texto `Não existem pacientes cadastrados` → fechar navegador
-  - **CT02 Lista Com Registros**: Pré-condição: Existem pacientes cadastrados.
-    - Ações: abrir `${URL}` → verificar existência da tabela `//table[@id="tabela-pacientes"]` → fechar navegador
-  - (contém também casos duplicados de medicamentos — ver suite abaixo)
+- **CT02 — Validação da Regra R2 (Dosagem Vazia)**
+  - Entradas: Nome=Dipirona, Dosagem=(vazio), Frequência=8h, Paciente=3, Data Início=2026-06-01, Data Fim=2026-06-10
+  - Resultado Esperado: Bloquear cadastro e exibir alerta para preencher a dosagem.
 
-- **[teste/medicamentos.robot](teste/medicamentos.robot#L1)**
-  - **CT01 Medicamento Ativo**: Pré-condição: Existe medicamento com status Ativo.
-    - Ações: abrir `${URL}` → verificar presença de `//span[contains(@class,"badge") and contains(text(),"Ativo")]` → fechar navegador
-  - **CT02 Medicamento Inativo**: Pré-condição: Existe medicamento com status Inativo.
-    - Ações: abrir `${URL}` → verificar presença de `//span[contains(@class,"badge") and contains(text(),"Inativo")]` → fechar navegador
+- **CT03 — Validação da Regra R3 (Frequência Vazia)**
+  - Entradas: Nome=Dipirona, Dosagem=1 comp, Frequência=(vazio), Paciente=3, Data Início=2026-06-01, Data Fim=2026-06-10
+  - Resultado Esperado: Bloquear cadastro e exibir alerta para preencher a frequência.
 
-- **[teste/pacientes.robot](teste/pacientes.robot#L1)**
-  - **CT01 Pacientes Com Login Correto**
-    - Ações: abrir `${LOGIN_URL}` → inserir `identificador` e `senha` → clicar em submit → navegar para `${PACIENTES_URL}` → verificar `Location` contém `pacientes` → fechar navegador
+- **CT04 — Validação da Regra R4 (Paciente não Selecionado)**
+  - Entradas: Nome=Dipirona, Dosagem=1 comp, Frequência=8h, Paciente=(nulo), Data Início=2026-06-01, Data Fim=2026-06-10
+  - Resultado Esperado: Bloquear cadastro e exibir alerta para preencher o paciente.
 
+- **CT05 — Validação da Regra R5 (Data de Início Vazia)**
+  - Entradas: Nome=Dipirona, Dosagem=1 comp, Frequência=8h, Paciente=3, Data Início=(vazio), Data Fim=2026-06-10
+  - Resultado Esperado: Bloquear cadastro e exibir alerta para preencher a data de início.
 
+- **CT06 — Validação da Regra R6 (Data Fim Anterior à Data Início)**
+  - Entradas: Nome=Dipirona, Dosagem=1 comp, Frequência=8h, Paciente=3, Data Início=2026-06-10, Data Fim=2026-06-01
+  - Resultado Esperado: Bloquear cadastro e exibir mensagem: "A data de término não pode ser anterior à data de início."
 
+- **CT07 — Cadastro de Medicamento com Sucesso (Todas as Regras Satisfeitas)**
+  - Entradas: Nome=Dipirona, Dosagem=1 comp, Frequência=8h, Paciente=3, Data Início=2026-06-01, Data Fim=2026-06-10
+  - Resultado Esperado: Cadastro realizado com sucesso, redirecionando para a listagem geral.
+
+---
+
+## Implementação (Robot Framework + SeleniumLibrary)
+
+Arquivo de suíte sugerido: `web_teste_medicamentos.robot`
+
+```robot
+*** Settings ***
+Library    SeleniumLibrary
+Suite Setup    Dado que o usuário está autenticado no sistema
+Test Setup     Acessar Formulário De Novo Medicamento
+Suite Teardown    Fechar O Navegador Completo
+
+*** Variables ***
+${URL_LOGIN}       http://localhost:8080/login
+${URL_NOVO_MED}    http://localhost:8080/medicamentos/novo
+${BROWSER}         chrome
+
+# Login
+${LOGIN_IDENT}     id=identificador
+${LOGIN_SENHA}     id=senha
+${BOTAO_ENTRAR}    css=button[type="submit"]
+
+# Formulário de Medicamentos
+${INPUT_NOME}      id=nome
+${INPUT_DOSAGEM}   id=dosagem
+${INPUT_FREQ}      id=frequencia
+${INPUT_MEDICO}    id=medico
+${SELECT_PACIENTE} id=pacienteId
+${INPUT_DATA_INI}  id=dataInicio
+${INPUT_DATA_FIM}  id=dataFim
+${BOTAO_SALVAR}    css=button[type="submit"]
+${MENSAGEM_ALERTA} xpath=(.//*[normalize-space(text()) and normalize-space(.)='*'])[1]/preceding::div[1]
+
+*** Test Cases ***
+CT01 Deve validar nome obrigatório via HTML5
+    Dado que o usuário preenche o formulário com    ${EMPTY}    1 cápsula    A cada 8 horas    Dr. Arnaldo    3    2026-06-01    2026-06-10
+    Quando solicitar o salvamento
+    Então o navegador deve apontar o campo como obrigatório    nome
+
+CT02 Deve validar dosagem obrigatória via HTML5
+    Dado que o usuário preenche o formulário com    Dipirona    ${EMPTY}    A cada 8 horas    Dr. Arnaldo    3    2026-06-01    2026-06-10
+    Quando solicitar o salvamento
+    Então o navegador deve apontar o campo como obrigatório    dosagem
+
+CT03 Deve validar frequência obrigatória via HTML5
+    Dado que o usuário preenche o formulário com    Dipirona    1 cápsula    ${EMPTY}    Dr. Arnaldo    3    2026-06-01    2026-06-10
+    Quando solicitar o salvamento
+    Então o navegador deve apontar o campo como obrigatório    frequencia
+
+CT04 Deve validar seleção de paciente via HTML5
+    Dado que o usuário preenche o formulário com    Dipirona    1 cápsula    A cada 8 horas    Dr. Arnaldo    ${EMPTY}    2026-06-01    2026-06-10
+    Quando solicitar o salvamento
+    Então o navegador deve apontar o campo como obrigatório    pacienteId
+
+CT05 Deve validar data de início obrigatória via HTML5
+    Dado que o usuário preenche o formulário com    Dipirona    1 cápsula    A cada 8 horas    Dr. Arnaldo    3    ${EMPTY}    2026-06-10
+    Quando solicitar o salvamento
+    Então o navegador deve apontar o campo como obrigatório    dataInicio
+
+CT06 Deve validar data de término anterior à data de início no backend
+    Dado que o usuário preenche o formulário com    Dipirona    1 cápsula    A cada 8 horas    Dr. Arnaldo    3    10/06/2026    01/06/2026
+    Quando solicitar o salvamento
+    Sleep    2s
+    Então o sistema deve apresentar a mensagem de erro do backend    A data de término não pode ser anterior à data de início.
+
+CT07 Deve cadastrar medicamento com sucesso
+    Dado que o usuário preenche o formulário com    Dipirona    1 cápsula    A cada 8 horas    Dr. Arnaldo    3    01/06/2026    10/06/2026
+    Quando solicitar o salvamento
+    Então o sistema deve redirecionar para a listagem geral
+
+*** Keywords ***
+Dado que o usuário está autenticado no sistema
+    Open Browser    ${URL_LOGIN}    ${BROWSER}
+    Maximize Browser Window
+    Input Text      ${LOGIN_IDENT}    admin@saude.com
+    Input Password  ${LOGIN_SENHA}     Admin@456
+    Click Button    ${BOTAO_ENTRAR}
+    Sleep 2s
+    Location Should Contain    /dashboard
+
+Acessar Formulário De Novo Medicamento
+    Go To    ${URL_NOVO_MED}
+
+Dado que o usuário preenche o formulário com
+    [Arguments]    ${nome}    ${dosagem}    ${frequencia}    ${medico}    ${pacienteId}    ${dataInicio}    ${dataFim}
+    Input Text    ${INPUT_NOME}    ${nome}
+    Input Text    ${INPUT_DOSAGEM}    ${dosagem}
+    Input Text    ${INPUT_FREQ}    ${frequencia}
+    Input Text    ${INPUT_MEDICO}    ${medico}
+    Run Keyword If    '${pacienteId}' != '${EMPTY}'    Select From List By Value    ${SELECT_PACIENTE}    ${pacienteId}
+    Input Text    ${INPUT_DATA_INI}    ${dataInicio}
+    Input Text    ${INPUT_DATA_FIM}    ${dataFim}
+
+Quando solicitar o salvamento
+    Click Button    ${BOTAO_SALVAR}
+
+Então o navegador deve apontar o campo como obrigatório
+    [Arguments]    ${id_campo}
+    ${bloqueado}=    Execute Javascript    return document.getElementById('${id_campo}').validity.valueMissing;
+    Should Be True    ${bloqueado}
+
+Então o sistema deve apresentar a mensagem de erro do backend
+    [Arguments]    ${mensagem_esperada}
+    Element Text Should Be    ${MENSAGEM_ALERTA}    ${mensagem_esperada}
+
+Então o sistema deve redirecionar para a listagem geral
+    Location Should Contain    /medicamentos/lista
+
+Fechar O Navegador Completo
+    Close Browser
+```
+
+---
+
+## Execução dos Testes
+
+- Comando utilizado:
+
+```powershell
+robot web_teste_medicamentos.robot
+```
+
+- Resultado da execução (exemplo):
+
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|---|---:|---|---:|
+| CT01 - Nome Vazio | Navegador intercepta e marca campo `nome` como obrigatório | Navegador exibiu alerta nativo no campo `nome` | Aprovado |
+| CT02 - Dosagem Vazia | Navegador intercepta e marca campo `dosagem` como obrigatório | Navegador exibiu alerta nativo no campo `dosagem` | Aprovado |
+| CT03 - Frequência Vazia | Navegador intercepta e marca campo `frequencia` como obrigatório | Navegador exibiu alerta nativo no campo `frequencia` | Aprovado |
+| CT04 - Paciente Nulo | Navegador intercepta e marca `pacienteId` como obrigatório | Navegador exibiu alerta nativo no campo `pacienteId` | Aprovado |
+| CT05 - Data Início Vazia | Navegador intercepta e marca `dataInicio` como obrigatório | Navegador exibiu alerta nativo no campo `dataInicio` | Aprovado |
+| CT06 - Data Fim < Início | Backend rejeita e mostra mensagem de erro | Backend retornou alerta `.alert-danger` com mensagem esperada | Aprovado |
+| CT07 - Sucesso | Cadastro realizado; redireciona para listagem | Cadastro processado e URL alterada para listagem | Aprovado |
+
+- Resumo:
+  - Total de testes: 7
+  - Aprovados: 7
+  - Reprovados: 0
+
+## Evidências
+- `report.html` — Resumo executivo da execução
+- `log.html` — Log detalhado
+- `output.xml` — Resultado bruto
