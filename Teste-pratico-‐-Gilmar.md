@@ -988,7 +988,7 @@ E fecha o navegador
 
 ``robot web_test_login.robot``
 
-**Resultados da Execução**
+## **Resultados da Execução**
 
 ### **Ambiente de Testes**
 
@@ -1221,8 +1221,11 @@ Então o sistema deve redirecionar para a listagem geral
 Fechar O Navegador Completo
     Close Browser
 ```
+### **Execução dos Testes**
 
-###**Resultados da Execução**
+``robot web_test_medicamentos.robot``
+
+## **Resultados da Execução**
 
 ### **Ambiente de Testes**
 
