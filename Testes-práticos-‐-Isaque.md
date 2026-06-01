@@ -484,15 +484,80 @@ Library          SeleniumLibrary
 Suite Setup      Fazer Login E Ir Para Cadastro
 Suite Teardown   Close All Browsers
 
-...
+*** Variables ***
+${URL_LOGIN}            http://localhost:8080/login
+${URL_NOVO_PACIENTE}    http://localhost:8080/pacientes/novo
+${BROWSER}              firefox
 
-CT01 - Dados Obrigatorios Preenchidos + Informacoes De Saude Em Branco
-    ...
+# Campos do Formulário (Dados de Identificação - Obrigatórios)
+${INPUT_NOME}           id=nome
+${INPUT_EMAIL}          id=email
+${INPUT_CPF}            id=cpf
+${SELECT_TIPO}          id=tipo
 
-CT02 - Dados Obrigatorios Preenchidos + Informacoes De Saude Preenchidas
-    ...
+# Campos de Acesso (Obrigatórios no Cadastro)
+${INPUT_SENHA}          id=senha
+${INPUT_CONFIRMACAO}    id=confirmacao
 
-...
+# Bloco Informações de Saúde (Opcional)
+${TEXTAREA_SAUDE}       id=infoSaude
+
+# Botão de Envio
+${BTN_SALVAR}           xpath=//button[@type='submit']
+
+*** Test Cases ***
+
+Regra de Decisao 1: Dados Obrigatorios Preenchidos + Info Saude EM BRANCO
+    [Documentation]    Valida a linha 1 da Tabela de Decisão: Opcional vazio deve cadastrar com sucesso.
+    Go To    ${URL_NOVO_PACIENTE}
+    
+    Preencher Bloco Identificacao Obrigatorio    Pedro de Souza    Pedro@saude.com    111.222.333-55
+    Preencher Senhas Obrigatorias               Pedro@123
+    
+    Input Text    ${TEXTAREA_SAUDE}    ${EMPTY}
+    
+    Submeter E Validar Sucesso
+
+Regra de Decisao 2: Dados Obrigatorios Preenchidos + Info Saude PREENCHIDO
+    [Documentation]    Valida a linha 2 da Tabela de Decisão: Opcional preenchido deve cadastrar com sucesso.
+    Go To    ${URL_NOVO_PACIENTE}
+    
+    Preencher Bloco Identificacao Obrigatorio    Julia Ribeiro    Julia@saude.com    555.666.777-55
+    Preencher Senhas Obrigatorias               Julia@123
+    
+    Input Text    ${TEXTAREA_SAUDE}    Paciente relata alergia a dipirona e histórico de asma na infância.
+    
+    Submeter E Validar Sucesso
+
+*** Keywords ***
+Fazer Login E Ir Para Cadastro
+    Open Browser    ${URL_LOGIN}    ${BROWSER}
+    Maximize Browser Window
+    Input Text      id=identificador    admin@saude.com
+    Input Text      id=senha            Admin@123
+    Click Button    xpath=//button[@type='submit']
+    Wait Until Location Is Not    ${URL_LOGIN}    timeout=10s
+
+Preencher Bloco Identificacao Obrigatorio
+    [Arguments]    ${nome}    ${email}    ${cpf}
+    Wait Until Element Is Visible    ${INPUT_NOME}    timeout=10s
+    
+    Input Text     ${INPUT_NOME}      ${nome}
+    Input Text     ${INPUT_EMAIL}     ${email}
+    Input Text     ${INPUT_CPF}       ${cpf}
+    
+    Select From List By Value    ${SELECT_TIPO}      PACIENTE
+
+Preencher Senhas Obrigatorias
+    [Arguments]    ${senha}
+    Input Text     ${INPUT_SENHA}          ${senha}
+    Input Text     ${INPUT_CONFIRMACAO}    ${senha}
+
+Submeter E Validar Sucesso
+    Click Button    ${BTN_SALVAR}
+    
+    Wait Until Location Is Not    ${URL_NOVO_PACIENTE}    timeout=10s
+    Page Should Not Contain Element    class=alert-danger
 ```
 
 ---
@@ -518,6 +583,16 @@ CT02 - Dados Obrigatorios Preenchidos + Informacoes De Saude Preenchidas
 | ------------------------------------------------------------ | ------------------------------ | ---------------------------------------------- | -------- |
 | CT01 - Dados Obrigatórios + Informações de Saúde em Branco   | Cadastro realizado com sucesso | Redirecionamento concluído sem alertas de erro | Aprovado |
 | CT02 - Dados Obrigatórios + Informações de Saúde Preenchidas | Cadastro realizado com sucesso | Redirecionamento concluído sem alertas de erro | Aprovado |
+***
+### **Arquivos de Evidência da Execução**
+
+Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
+
+| **Arquivo** | **Descrição**                           | **Link**                                                                                                      |
+|-------------|-----------------------------------------|---------------------------------------------------------------------------------------------------------------|
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-isaque/report.html) |
+| log.html    | Log detalhado da execução dos testes    | [Abrir log.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-isaque/log.html)       |
+| output.xml  | Resultado bruto da execução dos testes  | [Abrir output.xml](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-isaque/output.xml)   |
 
 ---
 

@@ -7,6 +7,7 @@ Bem-vindo à documentação oficial. Aqui você encontrará as user stories, req
 - [Regras de Negócio](3.Regras-de-Negocio)
 - [Histórias de Usuário](4.Historias-de-Usuario)
 - [Requisitos](5.Requisitos)
+- [Plano de Qualidade](6.Plano-de-Qualidade)
 
 
 ## Objetivo Geral
