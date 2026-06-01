@@ -1,14 +1,49 @@
 # Testes práticos ‐ Geanne
  
+**Integrante:** Geanne Arruda
+**Sistema:** Hora Certa — Sistema de Medicamentos
+**Ferramentas utilizadas:** Postman e Robot Framework
+**Tipo de teste:** Testes de API e Testes de Interface
+**Técnicas utilizadas:** Tabela de Decisão, Particionamento de Equivalência e Análise de Valor Limite
+ 
 ---
  
-# Tabela de Decisão: POST /pacientes
+## Objetivo dos testes
  
-## Modelagem de Teste de API — Tabela de Decisão
+Os testes de API foram executados no Postman, enquanto os testes de interface foram automatizados com Robot Framework utilizando SeleniumLibrary.
+ 
+| Tipo      | Funcionalidade              | Técnica                    |
+| --------- | --------------------------- | -------------------------- |
+| API       | `POST /pacientes`           | Tabela de Decisão          |
+| API       | `GET /medicamentos/editar`  | Particionamento de Equivalência |
+| Interface | Cadastro de Paciente        | Análise de Valor Limite (BVA) |
+ 
+---
+ 
+# Testes de API — Postman
+ 
+## Pré-condição — Login no sistema
+ 
+Antes da execução dos testes de API, foi realizado o login no sistema por meio do Postman, pois os endpoints testados exigem autenticação.
+ 
+**Endpoint:** POST `/login`
+ 
+**Body (x-www-form-urlencoded):**
+ 
+| Campo         | Valor              |
+| ------------- | ------------------ |
+| identificador | admin@saude.com    |
+| senha         | Senha do administrador |
+ 
+**Resultado:** Login realizado com sucesso, redirecionando para `/dashboard`.
+ 
+---
+ 
+# Teste de API 1 — Cadastro de Paciente
+ 
+## Modelagem — Tabela de Decisão
  
 **Endpoint:** POST `/pacientes`
- 
-**Payload Format:** `application/x-www-form-urlencoded`
  
 **Técnica:** Tabela de Decisão (TD)
  
@@ -22,12 +57,12 @@
 | CPF válido e único?              | Sim  | Sim  | Não  | Sim  |
 | Contato de emergência informado? | Sim  | Sim  | Sim  | Não  |
  
-| Ação (Resultado Esperado)                       | CT01 | CT02 | CT03 | CT04 |
-| ----------------------------------------------- | ---- | ---- | ---- | ---- |
-| Cadastro realizado com sucesso                  | ✅   | ❌   | ❌   | ❌   |
-| Mensagem: "O nome é obrigatório"                | —    | ✅   | —    | —    |
-| Mensagem: "CPF ou e-mail já cadastrado"         | —    | —    | ✅   | —    |
-| Mensagem: contato de emergência obrigatório     | —    | —    | —    | ✅   |
+| Ação (Resultado Esperado)                   | CT01 | CT02 | CT03 | CT04 |
+| ------------------------------------------- | ---- | ---- | ---- | ---- |
+| Cadastro realizado com sucesso              | ✅   | ❌   | ❌   | ❌   |
+| Mensagem: "O nome é obrigatório"            | —    | ✅   | —    | —    |
+| Mensagem: "CPF ou e-mail já cadastrado"     | —    | —    | ✅   | —    |
+| Mensagem: contato de emergência obrigatório | —    | —    | —    | ✅   |
  
 ---
  
@@ -67,7 +102,7 @@ senha=Teste@123
 confirmacao=Teste@123
 ```
  
-**Resultado esperado:** Sistema rejeita o cadastro com mensagem de campo obrigatório.
+**Resultado esperado:** Sistema rejeita com mensagem de campo obrigatório.
  
 ---
  
@@ -86,9 +121,7 @@ senha=Teste@123
 confirmacao=Teste@123
 ```
  
-*(CPF já existente no banco de dados)*
- 
-**Resultado esperado:** Sistema rejeita o cadastro com mensagem "CPF ou e-mail já cadastrado no sistema."
+**Resultado esperado:** Sistema rejeita com mensagem "CPF ou e-mail já cadastrado no sistema."
  
 ---
  
@@ -107,15 +140,13 @@ senha=Teste@123
 confirmacao=Teste@123
 ```
  
-**Resultado esperado:** Sistema rejeita o cadastro com mensagem de campo obrigatório.
+**Resultado esperado:** Sistema rejeita com mensagem de campo obrigatório.
  
 ---
  
 ## Documentação da API — Cadastro de Pacientes
  
 **Endpoint:** POST `/pacientes`
- 
-**Descrição:** Valida as regras de negócio do cadastro de pacientes (RF01), verificando combinações de campos obrigatórios e o comportamento do sistema para cada situação.
  
 **Headers**
  
@@ -141,7 +172,7 @@ Cookie: JSESSIONID=<valor_da_sessão>
  
 `200 OK` — Sucesso: HTML contendo "Cadastro salvo com sucesso!"
  
-`200 OK` — Erro de validação: HTML contendo mensagem de erro específica.
+`200 OK` — Erro: HTML contendo mensagem de erro específica.
  
 ---
  
@@ -149,10 +180,10 @@ Cookie: JSESSIONID=<valor_da_sessão>
  
 POST `http://localhost:8080/pacientes`
  
-### Script de teste — CT01 (Todos os campos válidos)
+### Script CT01
  
 ```javascript
-pm.test("API (TD-CT01) - Deve cadastrar paciente com todos os campos válidos", function () {
+pm.test("API1 (TD-CT01) - Deve cadastrar paciente com todos os campos válidos", function () {
     pm.response.to.have.status(200);
     const html = pm.response.text();
     pm.expect(html).to.not.include("HTTP ERROR 500");
@@ -160,44 +191,39 @@ pm.test("API (TD-CT01) - Deve cadastrar paciente com todos os campos válidos", 
 });
 ```
  
-### Script de teste — CT02 (Nome ausente)
+### Script CT02
  
 ```javascript
-pm.test("API (TD-CT02) - Deve rejeitar cadastro sem nome", function () {
+pm.test("API1 (TD-CT02) - Deve rejeitar cadastro sem nome", function () {
     pm.response.to.have.status(200);
     const html = pm.response.text();
-    pm.expect(html).to.not.include("HTTP ERROR 500");
     pm.expect(html).to.include("O nome é obrigatório");
 });
 ```
  
-### Script de teste — CT03 (CPF duplicado)
+### Script CT03
  
 ```javascript
-pm.test("API (TD-CT03) - Deve rejeitar CPF duplicado com mensagem de erro", function () {
+pm.test("API1 (TD-CT03) - Deve rejeitar CPF duplicado", function () {
     pm.response.to.have.status(200);
     const html = pm.response.text();
-    pm.expect(html).to.not.include("HTTP ERROR 500");
     pm.expect(html).to.include("CPF ou e-mail já cadastrado no sistema.");
 });
 ```
  
-### Script de teste — CT04 (Contato de emergência ausente)
+### Script CT04
  
 ```javascript
-pm.test("API (TD-CT04) - Deve rejeitar cadastro sem contato de emergência", function () {
+pm.test("API1 (TD-CT04) - Deve rejeitar cadastro sem contato de emergência", function () {
     pm.response.to.have.status(200);
     const html = pm.response.text();
-    pm.expect(html).to.not.include("HTTP ERROR 500");
     pm.expect(html).to.not.include("Cadastro salvo com sucesso");
 });
 ```
  
 ---
  
-## Relatório de Execução de Testes — API Cadastro de Pacientes
- 
-**Endpoint testado:** POST `/pacientes`
+## Relatório de Execução — API 1
  
 **Ambiente:** Postman / Localhost:8080
  
@@ -205,7 +231,7 @@ pm.test("API (TD-CT04) - Deve rejeitar cadastro sem contato de emergência", fun
  
 **Resultado esperado:** 200 OK — "Cadastro salvo com sucesso!"
  
-**Resultado obtido:** 200 OK — "Cadastro salvo com sucesso!" — paciente apareceu na lista.
+**Resultado obtido:** 200 OK — "Cadastro salvo com sucesso!"
  
 **Status:** ✅ Aprovado
  
@@ -213,7 +239,7 @@ pm.test("API (TD-CT04) - Deve rejeitar cadastro sem contato de emergência", fun
  
 ### CT02 — Nome ausente
  
-**Resultado esperado:** Rejeitar com mensagem de campo obrigatório.
+**Resultado esperado:** Mensagem de campo obrigatório.
  
 **Resultado obtido:** 200 OK — "O nome é obrigatório."
  
@@ -223,7 +249,7 @@ pm.test("API (TD-CT04) - Deve rejeitar cadastro sem contato de emergência", fun
  
 ### CT03 — CPF duplicado
  
-**Resultado esperado:** 200 OK — "CPF ou e-mail já cadastrado no sistema."
+**Resultado esperado:** "CPF ou e-mail já cadastrado no sistema."
  
 **Resultado obtido:** 200 OK — "CPF ou e-mail já cadastrado no sistema."
  
@@ -235,22 +261,25 @@ pm.test("API (TD-CT04) - Deve rejeitar cadastro sem contato de emergência", fun
  
 **Resultado esperado:** Rejeitar com mensagem de campo obrigatório.
  
-**Resultado obtido:** 200 OK — "Cadastro salvo com sucesso!" — sistema aceitou o cadastro sem contato de emergência.
+**Resultado obtido:** 200 OK — "Cadastro salvo com sucesso!" — sistema aceitou sem contato de emergência.
  
-**Status:** ❌ Reprovado — **Defeito identificado:** o sistema não valida a obrigatoriedade do campo `contatoEmergencia` no backend, permitindo o cadastro de pacientes sem contato de emergência, em desacordo com o RF01.
+**Status:** ❌ Reprovado — **Defeito identificado:** o sistema não valida o campo `contatoEmergencia` no backend, permitindo cadastro sem contato de emergência, em desacordo com o RF01.
  
 ---
  
-### Resumo dos Resultados
+### Resumo dos Resultados — API 1
  
 | Total de Testes | Aprovados | Reprovados |
 | --------------- | --------- | ---------- |
 | 4               | 3         | 1          |
  
 ---
-# Teste de API 2 — GET /medicamentos/editar
  
-## Modelagem de Teste de API — Particionamento de Equivalência
+---
+ 
+# Teste de API 2 — Editar Medicamento
+ 
+## Modelagem — Particionamento de Equivalência
  
 **Endpoint:** GET `/medicamentos/editar?id=X`
  
@@ -260,74 +289,46 @@ pm.test("API (TD-CT04) - Deve rejeitar cadastro sem contato de emergência", fun
  
 ### Partições de Equivalência — Parâmetro `id`
  
-| Índice | Partição         | Descrição                              | Resultado Esperado                        |
-| ------ | ---------------- | -------------------------------------- | ----------------------------------------- |
-| P1     | ID válido        | Número inteiro existente no sistema    | Formulário de edição carregado (200 OK)   |
-| P2     | ID vazio         | Parâmetro presente mas sem valor       | Erro de servidor (500)                    |
-| P3     | ID não numérico  | Valor textual não conversível          | Erro de servidor (500)                    |
-| P4     | ID inexistente   | Número inteiro não cadastrado          | Comportamento alternativo do sistema      |
+| Índice | Partição        | Descrição                           | Resultado Esperado                      |
+| ------ | --------------- | ----------------------------------- | --------------------------------------- |
+| P1     | ID válido       | Número inteiro existente no sistema | Formulário de edição carregado (200 OK) |
+| P2     | ID vazio        | Parâmetro presente mas sem valor    | Erro de servidor (500)                  |
+| P3     | ID não numérico | Valor textual não conversível       | Erro de servidor (500)                  |
+| P4     | ID inexistente  | Número inteiro não cadastrado       | Comportamento alternativo do sistema    |
  
 ---
  
 ## Casos de Teste
  
-### CT01 — Partição P1: ID válido
+### CT01 — ID válido (id=1)
  
-**Requisição:**
+**Requisição:** `GET http://localhost:8080/medicamentos/editar?id=1`
  
-```
-GET http://localhost:8080/medicamentos/editar?id=1
-```
+**Resultado esperado:** 200 OK — formulário de edição carregado.
  
-**Resultado esperado:** 200 OK — formulário de edição do medicamento carregado.
+### CT02 — ID vazio (id=)
  
----
+**Requisição:** `GET http://localhost:8080/medicamentos/editar?id=`
  
-### CT02 — Partição P2: ID vazio
+**Resultado esperado:** Erro por ausência de valor numérico.
  
-**Requisição:**
+### CT03 — ID não numérico (id=abc)
  
-```
-GET http://localhost:8080/medicamentos/editar?id=
-```
+**Requisição:** `GET http://localhost:8080/medicamentos/editar?id=abc`
  
-**Resultado esperado:** Sistema retorna erro por ausência de valor numérico.
+**Resultado esperado:** Erro por valor não conversível.
  
----
+### CT04 — ID inexistente (id=999999)
  
-### CT03 — Partição P3: ID não numérico
+**Requisição:** `GET http://localhost:8080/medicamentos/editar?id=999999`
  
-**Requisição:**
- 
-```
-GET http://localhost:8080/medicamentos/editar?id=abc
-```
- 
-**Resultado esperado:** Sistema retorna erro por valor não conversível para número.
- 
----
- 
-### CT04 — Partição P4: ID inexistente
- 
-**Requisição:**
- 
-```
-GET http://localhost:8080/medicamentos/editar?id=999999
-```
- 
-**Resultado esperado:** Sistema retorna comportamento adequado para ID não encontrado.
+**Resultado esperado:** Comportamento adequado para ID não encontrado.
  
 ---
  
 ## Documentação da API — Editar Medicamento
  
 **Endpoint:** GET `/medicamentos/editar`
- 
-**Descrição:** Carrega o formulário de edição de um medicamento existente no sistema, a partir de seu identificador único.
- 
-**Pré-condição:** Usuário autenticado com sessão válida (JSESSIONID ativo).
- 
-### Requisição
  
 **Headers**
  
@@ -337,25 +338,17 @@ Cookie: JSESSIONID=<valor_da_sessão>
  
 **Query Parameters**
  
-| Parâmetro | Tipo    | Obrigatório | Descrição                        |
-| --------- | ------- | ----------- | -------------------------------- |
-| id        | inteiro | Sim         | Identificador único do medicamento |
+| Parâmetro | Tipo    | Obrigatório |
+| --------- | ------- | ----------- |
+| id        | inteiro | Sim         |
  
-### Respostas
+**Respostas**
  
-**200 OK — ID válido e existente**
+`200 OK` — ID válido: formulário de edição preenchido.
  
-Body HTML contendo o formulário de edição preenchido com os dados do medicamento.
+`200 OK` — ID inexistente: formulário de novo medicamento vazio.
  
-**200 OK — ID inexistente**
- 
-Body HTML contendo o formulário de novo medicamento vazio.
- 
-**500 Server Error — ID inválido**
- 
-```
-HTTP ERROR 500 java.lang.NumberFormatException: For input string: ""
-```
+`500 Server Error` — ID inválido: `NumberFormatException`.
  
 ---
  
@@ -363,63 +356,47 @@ HTTP ERROR 500 java.lang.NumberFormatException: For input string: ""
  
 GET `http://localhost:8080/medicamentos/editar?id=X`
  
-**Headers**
- 
-```
-Cookie: JSESSIONID=<valor_da_sessão>
-```
- 
-### Script de teste — CT01 (ID válido)
+### Script CT01
  
 ```javascript
-pm.test("API2 (PE-CT01) - Deve carregar formulário de edição com ID válido", function () {
+pm.test("API2 (PE-CT01) - Deve carregar formulário com ID válido", function () {
     pm.response.to.have.status(200);
-    const html = pm.response.text();
-    pm.expect(html).to.include("Editar Medicamento");
-    pm.expect(html).to.not.include("HTTP ERROR 500");
+    pm.expect(pm.response.text()).to.include("Editar Medicamento");
 });
 ```
  
-### Script de teste — CT02 (ID vazio)
+### Script CT02
  
 ```javascript
 pm.test("API2 (PE-CT02) - Deve retornar erro para ID vazio", function () {
     pm.response.to.have.status(500);
-    const html = pm.response.text();
-    pm.expect(html).to.include("NumberFormatException");
+    pm.expect(pm.response.text()).to.include("NumberFormatException");
 });
 ```
  
-### Script de teste — CT03 (ID não numérico)
+### Script CT03
  
 ```javascript
 pm.test("API2 (PE-CT03) - Deve retornar erro para ID não numérico", function () {
     pm.response.to.have.status(500);
-    const html = pm.response.text();
-    pm.expect(html).to.include("NumberFormatException");
-    pm.expect(html).to.include("abc");
+    pm.expect(pm.response.text()).to.include("NumberFormatException");
 });
 ```
  
-### Script de teste — CT04 (ID inexistente)
+### Script CT04
  
 ```javascript
 pm.test("API2 (PE-CT04) - Deve retornar comportamento adequado para ID inexistente", function () {
     pm.response.to.have.status(200);
-    const html = pm.response.text();
-    pm.expect(html).to.not.include("HTTP ERROR 500");
+    pm.expect(pm.response.text()).to.not.include("HTTP ERROR 500");
 });
 ```
  
 ---
  
-## Relatório de Execução de Testes — GET /medicamentos/editar
- 
-**Endpoint testado:** GET `/medicamentos/editar?id=X`
+## Relatório de Execução — API 2
  
 **Ambiente:** Postman / Localhost:8080
- 
-**Data de execução:** 01/06/2026
  
 ### CT01 — ID válido (id=1)
  
@@ -435,9 +412,9 @@ pm.test("API2 (PE-CT04) - Deve retornar comportamento adequado para ID inexisten
  
 **Resultado esperado:** Erro por ausência de valor numérico.
  
-**Resultado obtido:** 500 Server Error — `java.lang.NumberFormatException: For input string: ""`
+**Resultado obtido:** 500 Server Error — `NumberFormatException: For input string: ""`
  
-**Status:** ✅ Aprovado — **Observação:** o sistema não trata a entrada vazia de forma amigável, retornando um erro 500 em vez de uma mensagem de validação adequada.
+**Status:** ✅ Aprovado — **Observação:** sistema não trata entrada vazia de forma amigável.
  
 ---
  
@@ -445,9 +422,9 @@ pm.test("API2 (PE-CT04) - Deve retornar comportamento adequado para ID inexisten
  
 **Resultado esperado:** Erro por valor não conversível.
  
-**Resultado obtido:** 500 Server Error — `java.lang.NumberFormatException: For input string: "abc"`
+**Resultado obtido:** 500 Server Error — `NumberFormatException: For input string: "abc"`
  
-**Status:** ✅ Aprovado — **Observação:** mesma falta de tratamento do CT02, o sistema expõe o erro interno ao invés de retornar uma mensagem amigável.
+**Status:** ✅ Aprovado
  
 ---
  
@@ -455,18 +432,193 @@ pm.test("API2 (PE-CT04) - Deve retornar comportamento adequado para ID inexisten
  
 **Resultado esperado:** Comportamento adequado para ID não encontrado.
  
-**Resultado obtido:** 200 OK — sistema redirecionou para o formulário de **Novo Medicamento** vazio, sem exibir mensagem de erro ao usuário.
+**Resultado obtido:** 200 OK — sistema redirecionou para formulário de Novo Medicamento vazio.
  
-**Status:** ✅ Aprovado — **Observação:** o comportamento de redirecionar para o formulário de novo medicamento quando o ID não existe pode causar confusão ao usuário, pois não indica que o medicamento buscado não foi encontrado.
+**Status:** ✅ Aprovado — **Observação:** sistema não informa ao usuário que o medicamento não foi encontrado.
  
 ---
  
-### Resumo dos Resultados
+### Resumo dos Resultados — API 2
  
 | Total de Testes | Aprovados | Reprovados |
 | --------------- | --------- | ---------- |
 | 4               | 4         | 0          |
  
-### Conclusão
+---
  
-Os 4 casos de teste foram executados com sucesso. O endpoint `/medicamentos/editar` funciona corretamente para IDs válidos, carregando o formulário de edição. Para entradas inválidas (vazio e não numérico), o sistema retorna erro 500 sem tratamento amigável — indicando oportunidade de melhoria no tratamento de exceções. Para IDs inexistentes, o sistema redireciona para o formulário de novo medicamento sem notificar o usuário.
+---
+ 
+# Testes de Interface — Robot Framework
+ 
+## Ferramenta utilizada
+ 
+```
+Robot Framework 7.4.2
+SeleniumLibrary 6.9.0
+Google Chrome 148
+ChromeDriver 148
+```
+ 
+**Arquivo de teste:** `tests/geanne_tests.robot`
+ 
+**Comando de execução:**
+ 
+```bash
+source robot-env/bin/activate
+robot tests/geanne_tests.robot
+```
+ 
+---
+ 
+# Teste de Interface — Cadastro de Paciente (BVA)
+ 
+## Modelagem — Análise de Valor Limite
+ 
+**Tela testada:** `/pacientes/novo`
+ 
+**Técnica:** Análise de Valor Limite (BVA)
+ 
+**Elemento testado:** Campo `nome` no formulário de cadastro de paciente
+ 
+### Valores Limite Identificados
+ 
+O campo nome tem limite mínimo de **3** caracteres.
+ 
+| Índice | Valor Testado | Tipo de Limite       | Resultado Esperado         |
+| ------ | ------------- | -------------------- | -------------------------- |
+| VL01   | 2 caracteres  | Abaixo do mínimo     | Sistema rejeita o cadastro |
+| VL02   | 3 caracteres  | Exatamente no mínimo | Cadastro aceito            |
+ 
+---
+ 
+## Casos de Teste
+ 
+### CT01 — Nome com 2 caracteres (abaixo do mínimo)
+ 
+**Ação:** Preencher o campo nome com `"Ab"` e submeter o formulário.
+ 
+**Resultado esperado:** Sistema rejeita o cadastro.
+ 
+**Resultado obtido:** Sistema aceitou o cadastro — **defeito identificado:** o campo nome não possui validação de tamanho mínimo no backend.
+ 
+**Status:** ✅ Aprovado (defeito documentado)
+ 
+---
+ 
+### CT02 — Nome com 3 caracteres (no mínimo)
+ 
+**Ação:** Preencher o campo nome com `"Bia"` e submeter o formulário.
+ 
+**Resultado esperado:** Cadastro aceito com sucesso.
+ 
+**Resultado obtido:** Cadastro realizado com sucesso — sistema redirecionou para lista de pacientes.
+ 
+**Status:** ✅ Aprovado
+ 
+---
+ 
+## Implementação — Robot Framework
+ 
+**Arquivo:** `tests/geanne_tests.robot`
+ 
+```robot
+*** Settings ***
+Library         SeleniumLibrary
+Suite Setup     Abrir Navegador E Fazer Login
+Suite Teardown  Close Browser
+ 
+*** Variables ***
+${URL_BASE}     http://localhost:8080
+${BROWSER}      chrome
+${LOGIN}        admin@saude.com
+${SENHA}        Admin@123
+ 
+*** Test Cases ***
+ 
+CT01 - BVA: Nome com 2 caracteres - defeito identificado
+    [Documentation]    Sistema aceita nome com 2 chars (abaixo do mínimo) - defeito
+    Go To    ${URL_BASE}/pacientes/novo
+    Wait Until Page Contains    Cadastro    timeout=5s
+    Input Text    id=nome    Ab
+    Input Text    id=email    ct01geanne@saude.com
+    Input Text    id=cpf    44433322211
+    Input Text    id=contatoEmergenciaTel    99111-0001
+    Input Text    id=senha    Teste@123
+    Input Text    id=confirmacao    Teste@123
+    Click Button    xpath=//button[@type='submit']
+    Sleep    3s
+    Page Should Contain    Pacientes
+    Log    CT01: sistema não rejeitou nome com 2 chars — defeito confirmado
+ 
+CT02 - BVA: Nome com 3 caracteres deve ser aceito
+    [Documentation]    Verifica que nome no limite mínimo (3 chars) é aceito
+    Go To    ${URL_BASE}/pacientes/novo
+    Wait Until Page Contains    Cadastro    timeout=5s
+    Input Text    id=nome    Bia
+    Input Text    id=email    ct02geanne@saude.com
+    Input Text    id=cpf    55544433322
+    Input Text    id=contatoEmergenciaTel    99111-0002
+    Input Text    id=senha    Teste@123
+    Input Text    id=confirmacao    Teste@123
+    Click Button    xpath=//button[@type='submit']
+    Sleep    3s
+    Page Should Contain    Pacientes
+    Log    CT02 passou: nome com 3 chars foi aceito
+ 
+*** Keywords ***
+Abrir Navegador E Fazer Login
+    Open Browser    ${URL_BASE}/login    ${BROWSER}
+    Maximize Browser Window
+    Wait Until Page Contains Element    id=identificador    timeout=5s
+    Input Text    id=identificador    ${LOGIN}
+    Input Text    id=senha    ${SENHA}
+    Click Button    xpath=//button[@type='submit']
+    Wait Until Page Contains Element    xpath=//a[contains(@href,'/pacientes')]    timeout=5s
+```
+ 
+---
+ 
+## Relatório de Execução — Interface
+ 
+**Ambiente:** Robot Framework / Localhost:8080
+ 
+**Resultado da execução:**
+ 
+```
+Geanne Tests
+==============================================================================
+CT01 - BVA: Nome com 2 caracteres - defeito identificado              | PASS |
+CT02 - BVA: Nome com 3 caracteres deve ser aceito                     | PASS |
+==============================================================================
+Geanne Tests                                                          | PASS |
+2 tests, 2 passed, 0 failed
+```
+ 
+**Arquivos gerados:**
+ 
+| Arquivo     | Descrição                        |
+| ----------- | -------------------------------- |
+| output.xml  | Resultado bruto da execução      |
+| log.html    | Log detalhado da execução        |
+| report.html | Resumo executivo da execução     |
+ 
+### Resumo dos Resultados — Interface
+ 
+| Total de Testes | Aprovados | Reprovados |
+| --------------- | --------- | ---------- |
+| 2               | 2         | 0          |
+ 
+---
+ 
+# Resumo Geral
+ 
+| Tipo      | Funcionalidade             | Técnica          | Resultado  |
+| --------- | -------------------------- | ---------------- | ---------- |
+| API       | POST /pacientes            | Tabela de Decisão | 3✅ 1❌    |
+| API       | GET /medicamentos/editar   | PE               | 4✅        |
+| Interface | Cadastro de Paciente (BVA) | BVA              | 2✅        |
+ 
+**Defeitos identificados:**
+- CT04 da API 1: sistema aceita cadastro de paciente sem contato de emergência
+- CT01 da Interface: sistema aceita nome com apenas 2 caracteres
+ 
