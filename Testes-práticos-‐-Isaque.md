@@ -291,3 +291,238 @@ Aprovado
 | Total de Testes | Aprovados | Reprovados |
 |-----------------|-----------|------------|
 | 2               | 2         | 0          |
+***
+# UI 1 (Particionamento de Equivalência): Tela Dashboard (dashboard.jsp)
+
+## Modelagem de Teste de UI — Particionamento de Equivalência
+
+Validação dos contadores exibidos no Dashboard do sistema.
+
+### Partições de Equivalência
+
+| Índice | Classe | Condição                                                   | Resultado Esperado           |
+| ------ | ------ | ---------------------------------------------------------- | ---------------------------- |
+| P1     | Válida | Contador de medicamentos visível e contendo valor numérico | Exibição correta do contador |
+| P2     | Válida | Contador de pacientes visível e contendo valor numérico    | Exibição correta do contador |
+
+---
+
+## Casos de Teste
+
+### CT01 — Partição P1: Contador de Medicamentos
+
+#### Objetivo
+
+Validar que o contador de medicamentos está visível e apresenta apenas valores numéricos.
+
+#### Pré-condições
+
+* Usuário autenticado no sistema.
+* Dashboard acessível.
+
+#### Resultado Esperado
+
+* Elemento visível no grid.
+* Conteúdo compatível com expressão numérica.
+
+---
+
+### CT02 — Partição P2: Contador de Pacientes
+
+#### Objetivo
+
+Validar que o contador de pacientes está visível e apresenta apenas valores numéricos.
+
+#### Pré-condições
+
+* Usuário autenticado no sistema.
+* Dashboard acessível.
+
+#### Resultado Esperado
+
+* Elemento visível no grid.
+* Conteúdo compatível com expressão numérica.
+
+---
+
+## Implementação em Robot Framework
+
+```robotframework
+*** Settings ***
+Library          SeleniumLibrary
+Suite Teardown   Close All Browsers
+
+*** Variables ***
+${URL_LOGIN}            http://localhost:8080/login
+${URL_DASHBOARD}        http://localhost:8080/dashboard
+${BROWSER}              firefox
+
+${INPUT_IDENTIFICADOR}  id=identificador
+${INPUT_SENHA}          id=senha
+${BTN_ENTRAR}           xpath=//button[@type='submit']
+
+${GRID_MEDICAMENTOS}    xpath=(//div[@class='stat-value'])[1]
+${GRID_PACIENTES}       xpath=(//div[@class='stat-value'])[2]
+
+*** Test Cases ***
+CT01 - Validar Contador De Medicamentos
+    Fazer Login No Sistema
+    Go To    ${URL_DASHBOARD}
+
+    Wait Until Element Is Visible    ${GRID_MEDICAMENTOS}    timeout=10s
+
+    ${texto}=    Get Text    ${GRID_MEDICAMENTOS}
+
+    Should Match Regexp    ${texto}    ^\\d+$
+
+CT02 - Validar Contador De Pacientes
+    Fazer Login No Sistema
+    Go To    ${URL_DASHBOARD}
+
+    Wait Until Element Is Visible    ${GRID_PACIENTES}    timeout=10s
+
+    ${texto}=    Get Text    ${GRID_PACIENTES}
+
+    Should Match Regexp    ${texto}    ^\\d+$
+
+*** Keywords ***
+Fazer Login No Sistema
+    Open Browser    ${URL_LOGIN}    ${BROWSER}
+    Maximize Browser Window
+
+    Input Text      ${INPUT_IDENTIFICADOR}    admin@saude.com
+    Input Text      ${INPUT_SENHA}            Admin@123
+    Click Button    ${BTN_ENTRAR}
+
+    Wait Until Location Is Not    ${URL_LOGIN}    timeout=10s
+```
+
+---
+
+## Resultados da Execução
+
+### Ambiente de Testes
+
+| Item             | Valor                           |
+| ---------------- | ------------------------------- |
+| Ferramenta       | Robot Framework                 |
+| Biblioteca       | SeleniumLibrary                 |
+| Navegador        | Firefox                         |
+| Ambiente         | Localhost                       |
+| URL              | http://localhost:8080/dashboard |
+| Data de execução | 31/05/2026                      |
+
+---
+
+### Evidências dos Casos de Teste
+
+| Caso de Teste                           | Resultado Esperado                       | Resultado Obtido                                              | Status   |
+| --------------------------------------- | ---------------------------------------- | ------------------------------------------------------------- | -------- |
+| CT01 - Validar Contador De Medicamentos | Contador visível contendo apenas números | Elemento encontrado e validado com expressão regular numérica | Aprovado |
+| CT02 - Validar Contador De Pacientes    | Contador visível contendo apenas números | Elemento encontrado e validado com expressão regular numérica | Aprovado |
+
+---
+
+### Resumo dos Resultados
+
+| Total de Testes | Aprovados | Reprovados |
+| --------------- | --------- | ---------- |
+| 2               | 2         | 0          |
+
+---
+
+# UI 2 (Tabela de Decisão): Tela Novo Paciente
+
+## Modelagem de Teste de UI — Tabela de Decisão
+
+Validação do comportamento do formulário de cadastro considerando o preenchimento dos campos obrigatórios e do bloco opcional de Informações de Saúde.
+
+### Tabela de Decisão
+
+| Condições                          | Regra 1 | Regra 2 |
+| ---------------------------------- | ------- | ------- |
+| Dados de Identificação preenchidos | Sim     | Sim     |
+| Senha e Confirmação preenchidas    | Sim     | Sim     |
+| Informações de Saúde preenchidas   | Não     | Sim     |
+| Cadastro realizado com sucesso     | Sim (X) | Sim (X) |
+
+---
+
+## Casos de Teste
+
+### CT01 — Dados Obrigatórios Preenchidos + Informações de Saúde em Branco
+
+#### Objetivo
+
+Validar que o sistema permite o cadastro quando apenas os campos obrigatórios são preenchidos.
+
+#### Resultado Esperado
+
+* Cadastro realizado com sucesso.
+* Ausência de mensagens de erro.
+
+---
+
+### CT02 — Dados Obrigatórios Preenchidos + Informações de Saúde Preenchidas
+
+#### Objetivo
+
+Validar que o sistema permite o cadastro quando o campo opcional é informado.
+
+#### Resultado Esperado
+
+* Cadastro realizado com sucesso.
+* Ausência de mensagens de erro.
+
+---
+
+## Implementação em Robot Framework
+
+```robotframework
+*** Settings ***
+Library          SeleniumLibrary
+Suite Setup      Fazer Login E Ir Para Cadastro
+Suite Teardown   Close All Browsers
+
+...
+
+CT01 - Dados Obrigatorios Preenchidos + Informacoes De Saude Em Branco
+    ...
+
+CT02 - Dados Obrigatorios Preenchidos + Informacoes De Saude Preenchidas
+    ...
+
+...
+```
+
+---
+
+## Resultados da Execução
+
+### Ambiente de Testes
+
+| Item             | Valor                                |
+| ---------------- | ------------------------------------ |
+| Ferramenta       | Robot Framework                      |
+| Biblioteca       | SeleniumLibrary                      |
+| Navegador        | Firefox                              |
+| Ambiente         | Localhost                            |
+| URL              | http://localhost:8080/pacientes/novo |
+| Data de execução | 31/05/2026                           |
+
+---
+
+### Evidências dos Casos de Teste
+
+| Caso de Teste                                                | Resultado Esperado             | Resultado Obtido                               | Status   |
+| ------------------------------------------------------------ | ------------------------------ | ---------------------------------------------- | -------- |
+| CT01 - Dados Obrigatórios + Informações de Saúde em Branco   | Cadastro realizado com sucesso | Redirecionamento concluído sem alertas de erro | Aprovado |
+| CT02 - Dados Obrigatórios + Informações de Saúde Preenchidas | Cadastro realizado com sucesso | Redirecionamento concluído sem alertas de erro | Aprovado |
+
+---
+
+### Resumo dos Resultados
+
+| Total de Testes | Aprovados | Reprovados |
+| --------------- | --------- | ---------- |
+| 2               | 2         | 0          |
