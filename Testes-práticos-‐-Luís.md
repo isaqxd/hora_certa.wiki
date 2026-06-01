@@ -598,7 +598,7 @@ POST /pacientes
 ```
 - Tela do sistema:
 
-IMAGEM
+<img width="1632" height="987" alt="image" src="https://github.com/user-attachments/assets/a44a7b36-5768-4608-9864-1824f3be99be" />
 
 - _Status:_ **Aprovado**
 - **CT02 - Nome do contato vazio (Erro)**
@@ -656,7 +656,7 @@ IMAGEM
 ```
 
 - Tela do sistema:
-IMAGEM
+<img width="1653" height="1022" alt="image" src="https://github.com/user-attachments/assets/9b680f07-8d0b-439e-8305-7ac764919bf5" />
 
 - _Status:_ **Aprovado**
 
@@ -742,18 +742,47 @@ CT02 — Impedir Envio Com Nome Ausente (Validação Nativa)
     Should Not Be Empty    ${msg_erro}
     [Teardown]    Close Browser
 ```
-### **Relatório de Execução de Testes de UI**
+## **Resultados da Execução**
 
-- **Ferramenta:** Robot Framework (SeleniumLibrary)
-- **Navegador:** Google Chrome
+### **Ambiente de Testes**
 
-#### **Casos de Teste e Evidências**
+| **Item**         | **Valor**                        |
+| ---------------- | -------------------------------- |
+| Ferramenta       | Robot Framework                  |
+| Biblioteca       | SeleniumLibrary                  |
+| Navegador        | Zen Browser (fork do Firefox)    |
+| Ambiente         | Localhost                        |
+| URL              | <http://localhost:8080/pacientes>|
+| Data de execução | 31/05/2026                       |
 
-- **CT01 - Preenchimento Completo E Sucesso Como Paciente**
-  - _Resultado esperado:_ Redirecionamento para a tabela de listagem exibindo a mensagem "Cadastro salvo com sucesso!".
-  - _Resultado obtido:_ Sucesso. Redirecionado para /pacientes/lista?msg=salvo e elemento .alert-success visível.
-  - _Status:_ **Aprovado**
-- **CT02 - Impedir Envio Com Nome Ausente**
-  - _Resultado esperado:_ O navegador bloqueia a requisição POST devido à flag required do HTML5.
-  - _Resultado obtido:_ Requisição retida na UI; mensagem do sistema capturada com sucesso.
-  - _Status:_ **Aprovado**
+### **Evidências dos Casos de Teste**
+
+| **Caso de Teste**        | **Resultado Esperado**         | **Resultado Obtido**           | **Status** |
+| ------------------------ | ------------------------------ | ------------------------------ | ---------- |
+| CT01 - Validar Erro Nativo Identificador Em Branco   | Bloqueio do envio com mensagem de validação nativa do campo (validationMessage) | Formulário retido pelo navegador; mensagem capturada com sucesso | Aprovado   |
+| CT02 - Validar Erro Nativo Senha Em Branco  | Bloqueio do envio com mensagem de validação nativa do campo senha (validationMessage)               | Formulário retido pelo navegador; mensagem capturada com sucesso               | Aprovado   |
+| CT03 - Identificador não Cadastrado (Credenciais Inválidas)    | Recarregamento da página exibindo a string "Credenciais inválidas." no elemento .alert-danger                 | HTTP 200 OK; Elemento <div class="alert alert-danger"> validado com o texto esperado                 | Aprovado   |
+| CT04 - Identificador com Conta Inativa    | Recarregamento da página exibindo a string "Conta inativa. Entre em contato com o administrador." no elemento .alert-danger                 | HTTP 200 OK; Elemento <div class="alert alert-danger"> contendo o texto esperado de inatividade                 | Aprovado   |
+
+
+### **Arquivos de Evidência da Execução**
+
+Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
+
+| **Arquivo** | **Descrição**                           | **Link**                                                                                                                 |
+| ----------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/isaqxd/hora_certa/wiki/) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/isaqxd/hora_certa/wiki/) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/isaqxd/hora_certa/wiki/) |
+
+### **Comando de execução utilizado**
+
+```
+robot -d test-luis/segundo-teste/results test-luis/segundo-teste/pacientes_tests.robot
+```
+
+### **Resumo dos Resultados**
+
+| **Total de Testes**                      | **Aprovados** | **Reprovados** |
+| ---------------------------------- | ------------------------------- |-------------------------------- |
+| **4**             | **1**             | **3**              |
