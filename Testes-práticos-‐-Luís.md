@@ -369,9 +369,9 @@ Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a ex
 
 | **Arquivo** | **Descrição**                           | **Link**                                                                                                                 |
 | ----------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/isaqxd/hora_certa/wiki/) |
-| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/isaqxd/hora_certa/wiki/) |
-| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/isaqxd/hora_certa/wiki/) |
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-luis/primeiro-teste/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-luis/primeiro-teste/log.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-luis/primeiro-teste/output.xml) |
 
 ### **Comando de execução utilizado**
 
@@ -771,9 +771,9 @@ Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a ex
 
 | **Arquivo** | **Descrição**                           | **Link**                                                                                                                 |
 | ----------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/isaqxd/hora_certa/wiki/) |
-| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/isaqxd/hora_certa/wiki/) |
-| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/isaqxd/hora_certa/wiki/) |
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-luis/segundo-teste/results/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-luis/segundo-teste/results/log.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-luis/segundo-teste/results/output.xml) |
 
 ### **Comando de execução utilizado**
 
