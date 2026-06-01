@@ -148,7 +148,7 @@ confirmacao=Teste@123
  
 **Resultado esperado:** Sistema rejeita com mensagem de campo obrigatório.
  
-<img width="1812" height="1810" alt="image" src="https://github.com/user-attachments/assets/9e2b2872-3bbb-4422-9414-d5a82195afe9" />
+<img width="1802" height="1798" alt="image" src="https://github.com/user-attachments/assets/f8088e90-65d7-4408-92b9-c819d9de4804" />
 
 ---
  
