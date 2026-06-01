@@ -866,7 +866,7 @@ Contudo, **1 cenário foi reprovado** devido a um comportamento inesperado na co
 
 **Interface**
 
-TODO: ADICIONAR IMAGEM DA INTERFACE
+<img width="1200" height="619" alt="image" src="https://github.com/user-attachments/assets/b1619cae-c301-4475-be74-155509766ede" />
 
 **Endpoint**
 
@@ -1036,7 +1036,8 @@ Os testes automatizados executados utilizando Robot Framework e Selenium Library
 
 **Inteface**
 
-TODO: ADICIONAR IMAGEM DA INTERFACE
+<img width="1200" height="619" alt="image" src="https://github.com/user-attachments/assets/f5236bda-dc07-448a-8c43-48d933049eaa" />
+
 
 **Endpoint**
 
