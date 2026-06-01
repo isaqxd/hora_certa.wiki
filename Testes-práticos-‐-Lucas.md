@@ -8,29 +8,8 @@ API | GET /medicamentos/editar?id=X | Tabela de Decisão
 Interface | Tela de Lista de Pacientes | Particionamento de Equivalência
 Interface | Tela de Edição de Medicamento | Tabela de Decisão
 
-<hr><h1>Conclusão</h1><p>Os testes atribuídos ao integrante Lucas foram executados com sucesso, contemplando tanto a camada de API quanto a camada de interface do sistema <strong>Hora Certa — Sistema de Medicamentos</strong>.</p><p>Na API, foi validado o endpoint de desativação de paciente utilizando Particionamento de Equivalência, considerando entradas válidas e inválidas para o parâmetro <code inline="">id</code>. Também foi validado o endpoint de edição de medicamento utilizando Tabela de Decisão, contemplando ID válido, ID vazio, ID textual e ID inexistente.</p><p>Na interface, o Robot Framework validou a ação de desativação de paciente ativo na tela de listagem e o comportamento do formulário de edição de medicamento, incluindo edição válida e validação de erro para data final anterior à data inicial.</p><p>Ao final da execução, todos os testes de interface automatizados foram aprovados:</p><pre><code class="language-text">4 tests, 4 passed, 0 failed
-</code></pre><p>Dessa forma, conclui-se que os testes definidos para o integrante Lucas foram realizados e aprovados conforme o escopo estabelecido para o trabalho.</p></body></html><!--EndFragment-->
-</body>
-</html># Testes práticos ‐ Lucas
-
-## Identificação
-
-**Integrante:** Lucas
-**Sistema:** Hora Certa — Sistema de Medicamentos
-**Módulo testado:** Pacientes e Medicamentos
-**Ferramentas utilizadas:** Postman e Robot Framework
-**Tipo de teste:** Testes de API e testes de Interface
-**Técnicas utilizadas:** Particionamento de Equivalência e Tabela de Decisão
-
 ---
 
-## Objetivo dos testes
-
-O objetivo dos testes realizados foi validar os comportamentos definidos para o integrante Lucas na divisão oficial do trabalho, contemplando dois testes de API e dois testes de interface.
-
-Os testes de API foram executados no Postman, enquanto os testes de interface foram automatizados com Robot Framework, utilizando SeleniumLibrary.
-
-O escopo de testes do integrante Lucas foi composto pelos seguintes itens:
 
 | Tipo      | Funcionalidade                  | Técnica                         |
 | --------- | ------------------------------- | ------------------------------- |
@@ -38,25 +17,6 @@ O escopo de testes do integrante Lucas foi composto pelos seguintes itens:
 | API       | `GET /medicamentos/editar?id=X` | Tabela de Decisão               |
 | Interface | Tela de Lista de Pacientes      | Particionamento de Equivalência |
 | Interface | Tela de Edição de Medicamento   | Tabela de Decisão               |
-
----
-
-## Ambiente de execução
-
-Os testes foram executados localmente, com a aplicação rodando no endereço:
-
-```text
-http://localhost:8080
-```
-
-Para a execução dos testes, foi utilizado um usuário administrador válido no sistema, permitindo acesso às telas de pacientes e medicamentos.
-
-Também foram criados dados de apoio para viabilizar os testes:
-
-* Um paciente ativo cadastrado no sistema;
-* Um medicamento cadastrado e vinculado ao paciente;
-* Um usuário administrador com credenciais válidas;
-* Sessão autenticada para acesso aos endpoints protegidos.
 
 ---
 
