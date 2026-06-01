@@ -529,36 +529,4 @@ robot web_teste_medicamentos.robot
 - `output.xml` — Resultado bruto
 
 
-# Suite: Testes Web - Pacientes
 
-## Casos de Teste (Validação Simplificada)
-
-- **Required Fields (template)**
-  - Campos validados: `nome`, `cpf`, `dataNascimento` — cada entrada é testada para `required` HTML5.
-
-- **CT02 — Cadastro com sucesso**
-  - Entradas: `nome=João Silva`, `cpf=010.234.567-89`, `dataNascimento=1990-01-01`
-  - Resultado Esperado: Cadastro realizado e redirecionamento para `/pacientes/lista`.
-
-- **CT03 — Listagem contém tabela**
-  - Verifica se a página de listagem contém a tabela de pacientes (`//table[@id="tabela-pacientes"]`).
-
----
-
-## Implementação (Robot Framework)
-
-Arquivo: `web_teste_pacientes.robot` — inclui:
-- Login controlado por variáveis `TEST_USER` / `TEST_PASS` (mascaradas por padrão).
-- Teste parametrizado para campos obrigatórios.
-- Caso de sucesso e verificação da listagem.
-
-## Como executar
-
-```powershell
-# ajustar TEST_USER e TEST_PASS via variável ou editar o arquivo
-robot web_teste_pacientes.robot
-```
-
-## Observações
-- Atualize as variáveis de credencial antes de executar ou passe via `--variable TEST_USER:usuario --variable TEST_PASS:senha`.
-- Ajuste seletores se necessário para o HTML da aplicação.
