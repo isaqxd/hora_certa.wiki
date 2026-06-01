@@ -229,7 +229,119 @@ tests/lucas_tests.robot
 Comando utilizado para execução:
 
 ```bash
-robot tests/lucas_tests.robot
+*** Settings ***
+Library    SeleniumLibrary
+
+Suite Setup       Abrir Sistema E Fazer Login
+Suite Teardown    Close Browser
+
+*** Variables ***
+${BASE_URL}          http://localhost:8080
+${BROWSER}           chrome
+${EMAIL}             admin@saude.com
+${SENHA}             admin@3282
+${MEDICAMENTO_ID}    1
+
+*** Keywords ***
+Abrir Sistema E Fazer Login
+    Open Browser    ${BASE_URL}/login    ${BROWSER}
+    Maximize Browser Window
+
+    Wait Until Element Is Visible    id=identificador    10s
+    Input Text      id=identificador    ${EMAIL}
+    Input Password  id=senha            ${SENHA}
+
+    Click Button    xpath=//button[@type='submit']
+
+    Sleep    2s
+
+    ${url_atual}=    Get Location
+    Log To Console    URL atual apos login: ${url_atual}
+
+    Run Keyword If    '/login' in '${url_atual}'    Fail    Login falhou: o sistema permaneceu na tela de login.
+    Run Keyword If    '/trocar-senha' in '${url_atual}'    Fail    Login redirecionou para trocar senha. Faça a troca de senha manualmente antes de rodar os testes.
+
+Preencher Campo Data Por Javascript
+    [Arguments]    ${id_campo}    ${valor}
+    Execute Javascript
+    ...    const campo = document.getElementById('${id_campo}');
+    ...    campo.value = '${valor}';
+    ...    campo.dispatchEvent(new Event('input', { bubbles: true }));
+    ...    campo.dispatchEvent(new Event('change', { bubbles: true }));
+
+Clicar Botao Salvar
+    Click Button    xpath=//button[@type='submit']
+    Sleep    2s
+    ${url_atual}=    Get Location
+    Log To Console    URL apos salvar: ${url_atual}
+    Capture Page Screenshot
+
+Limpar E Preencher Campo
+    [Arguments]    ${locator}    ${valor}
+    Wait Until Element Is Visible    ${locator}    10s
+    Clear Element Text    ${locator}
+    Input Text            ${locator}    ${valor}
+
+*** Test Cases ***
+UI-LUCAS-01 - Deve Disparar Confirm Ao Clicar Em Desativar Paciente Ativo
+    [Documentation]    Particionamento de Equivalência: paciente ativo deve exibir botão Desativar e disparar confirm().
+    Go To    ${BASE_URL}/pacientes/lista
+    Wait Until Page Contains    Pacientes    10s
+
+    Page Should Contain    Ativo
+
+    Click Element    xpath=//tr[.//*[contains(normalize-space(.),'Ativo')]]//a[contains(normalize-space(.),'Desativar')]
+
+    Alert Should Be Present    action=DISMISS
+
+
+UI-LUCAS-02 - Deve Carregar Formulario De Edicao De Medicamento
+    [Documentation]    Tabela de Decisão: ID válido deve carregar formulário de edição com dados do medicamento.
+    Go To    ${BASE_URL}/medicamentos/editar?id=${MEDICAMENTO_ID}
+    Wait Until Page Contains    Editar Medicamento    10s
+
+    Page Should Contain Element    name=id
+    Page Should Contain Element    id=nome
+    Page Should Contain Element    id=dosagem
+    Page Should Contain Element    id=frequencia
+    Page Should Contain Element    id=pacienteId
+    Page Should Contain Element    id=dataInicio
+
+
+UI-LUCAS-03 - Deve Editar Medicamento Com Campos Criticos Validos
+    [Documentation]    Tabela de Decisão: alterar campos críticos e manter ID oculto deve permitir submissão.
+    Go To    ${BASE_URL}/medicamentos/editar?id=${MEDICAMENTO_ID}
+    Wait Until Page Contains    Editar Medicamento    10s
+
+    ${id_oculto}=    Get Value    name=id
+    Should Be Equal    ${id_oculto}    ${MEDICAMENTO_ID}
+
+    Limpar E Preencher Campo    id=nome          Dipirona Editada Lucas
+    Limpar E Preencher Campo    id=dosagem       750mg
+    Limpar E Preencher Campo    id=frequencia    2x ao dia
+
+    Preencher Campo Data Por Javascript    dataInicio    2026-06-01
+    Preencher Campo Data Por Javascript    dataFim       2026-06-10
+
+    Clicar Botao Salvar
+
+    ${url_atual}=    Get Location
+    Should Contain    ${url_atual}    /medicamentos/lista
+    Page Should Contain    Medicamento
+
+
+UI-LUCAS-04 - Deve Exibir Erro Quando Data Final For Anterior A Data Inicial
+    [Documentation]    Tabela de Decisão: data final anterior à data inicial deve impedir salvamento.
+    Go To    ${BASE_URL}/medicamentos/editar?id=${MEDICAMENTO_ID}
+    Wait Until Page Contains    Editar Medicamento    10s
+
+    Preencher Campo Data Por Javascript    dataInicio    2026-06-10
+    Preencher Campo Data Por Javascript    dataFim       2026-06-01
+
+    Clicar Botao Salvar
+
+    Page Should Contain    data
+    Page Should Contain    anterior
 ```
 
 ---
