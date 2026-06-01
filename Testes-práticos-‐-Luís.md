@@ -1,8 +1,10 @@
 ## **1\. API 1 (Particionamento de Equivalência): POST /login**
 
 ### **Modelagem de Teste de API - Particionamento de Equivalência**
+
+**Endpoint:** 
 ```
-**Endpoint:** POST /login
+POST /login
 ```
 **Payload Format:** x-www-form-urlencoded
 
@@ -24,17 +26,26 @@
   - **Body (Form-Data):**
   - identificador=[admin@saude.com](mailto:admin@saude.com)
   - senha=Admin@123
-  - **Resultado esperado:** Redirecionamento (200) com acesso ao Dashboard.
+  - **Resultado esperado:** 
+```
+Redirecionamento (200) com acesso ao Dashboard.
+```
 - **CT02 - Partição P2:** Identificador não cadastrado
   - **Body (Form-Data):** 
   - identificador=[usuario_fantasma@saude.com](mailto:usuario_fantasma@saude.com)
   - senha=Admin@123
-  - **Resultado esperado:** Retorno da página /login.jsp com a mensagem "Credenciais inválidas."
+  - **Resultado esperado:** 
+```
+Retorno da página /login.jsp com a mensagem "Credenciais inválidas."
+```
 - **CT03 - Partição P3:** Senha incorreta
   - **Body (Form-Data):**
   - identificador=[admin@saude.com](mailto:admin@saude.com)
   - senha=SenhaIncorreta123
-  - **Resultado esperado:** Retorno da página /login.jsp com a mensagem "Credenciais inválidas."
+  - **Resultado esperado:** 
+```
+Retorno da página /login.jsp com a mensagem "Credenciais inválidas."
+```
 - **CT04 - Partição P3:** Conta Inativa
   - **Body (Form-Data):**
   - identificador=[adminInativo@saude.com](mailto:admin@saude.com)
@@ -42,8 +53,10 @@
   - **Resultado esperado:** Retorno da página /login.jsp com a mensagem "Conta inativa. Entre em contato com o administrador."
 
 ### **Documentação da API - Login de Usuário**
+
+**Endpoint:** 
 ```
-**Endpoint:** POST /login
+POST /login
 ```
 **Descrição:** Autentica os usuários no sistema via e-mail ou CPF, validando contra o banco H2, controlando tentativas de login e bloqueios temporários.
 
@@ -64,7 +77,7 @@
 
 ### **Implementação no Postman**
 ```
-**POST** <http://localhost:8080/login>
+POST http://localhost:8080/login
 ```
 #### **Configuração padrão da requisição**
 
@@ -162,7 +175,10 @@ pm.expect(responseBody).to.include("alert alert-danger");
 ```
 ### **Relatório de Execução de Testes - API de Login**
 
-- **Endpoint testado:** POST /login
+- **Endpoint testado:** 
+```
+POST /login
+```
 - **Ambiente de testes:** Postman / Localhost
 - **Data de execução:** 31/05/2026
 
@@ -356,3 +372,15 @@ Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a ex
 | report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/isaqxd/hora_certa/wiki/) |
 | log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/isaqxd/hora_certa/wiki/) |
 | output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/isaqxd/hora_certa/wiki/) |
+
+### **Comando de execução utilizado**
+
+```
+./venv/bin/robot login_tests.robot
+```
+
+### **Resumo dos Resultados**
+
+| **Total de Testes**                      | **Aprovados** | **Reprovados** |
+| ---------------------------------- | ------------------------------- |-------------------------------- |
+| **4**             | **4**             | **0**              |
