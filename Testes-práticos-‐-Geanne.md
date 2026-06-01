@@ -607,9 +607,9 @@ Geanne Tests                                                          | PASS |
  
 | Arquivo | Descrição | Link |
 | ------- | --------- | ---- |
-| output.xml | Resultado bruto da execução | [output.xml](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/test-geanne/output.xml) |
-| log.html | Log detalhado da execução | [log.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/test-geanne/log.html) |
-| report.html | Resumo executivo da execução | [report.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/test-geanne/report.html) |
+| output.xml | Resultado bruto da execução | [output.xml](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-geanne/primeiro-teste/output.xml) |
+| log.html | Log detalhado da execução | [log.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-geanne/primeiro-teste/log.html) |
+| report.html | Resumo executivo da execução | [report.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-geanne/primeiro-teste/report.html) |
  
 ### Resumo dos Resultados — Interface 1
  
@@ -743,9 +743,9 @@ Geanne Pacientes Tests                                                | PASS |
  
 | Arquivo | Descrição | Link |
 | ------- | --------- | ---- |
-| output.xml | Resultado bruto da execução | [output.xml](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/test-geanne/output.xml) |
-| log.html | Log detalhado da execução | [log.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/test-geanne/log.html) |
-| report.html | Resumo executivo da execução | [report.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/test-geanne/report.html) |
+| output.xml | Resultado bruto da execução | [output.xml](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-geanne/segundo-teste/output.xml) |
+| log.html | Log detalhado da execução | [log.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-geanne/segundo-teste/log.html) |
+| report.html | Resumo executivo da execução | [report.html](https://github.com/isaqxd/hora_certa/blob/Projeto-completo/robot/test-geanne/segundo-teste/report.html) |
  
 <img width="1264" height="310" alt="image" src="https://github.com/user-attachments/assets/3918545d-6d08-4908-8a93-94dc4cfa807e" />
  
