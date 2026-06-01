@@ -84,6 +84,8 @@ confirmacao=Teste@123
 ```
  
 **Resultado esperado:** Cadastro realizado com sucesso.
+
+<img width="1806" height="1744" alt="image" src="https://github.com/user-attachments/assets/e8dc5c2e-4bd8-45d7-b212-9b7f55e0f8f7" />
  
 ---
  
@@ -104,6 +106,8 @@ confirmacao=Teste@123
  
 **Resultado esperado:** Sistema rejeita com mensagem de campo obrigatório.
  
+<img width="1812" height="1810" alt="image" src="https://github.com/user-attachments/assets/7bd3e90c-ba0f-4422-bee7-53db9ba55873" />
+
 ---
  
 ### CT03 — CPF duplicado
@@ -122,6 +126,8 @@ confirmacao=Teste@123
 ```
  
 **Resultado esperado:** Sistema rejeita com mensagem "CPF ou e-mail já cadastrado no sistema."
+
+<img width="1810" height="1796" alt="image" src="https://github.com/user-attachments/assets/036127f1-c0b0-4b92-9f8a-08bb84f4c898" />
  
 ---
  
@@ -142,6 +148,8 @@ confirmacao=Teste@123
  
 **Resultado esperado:** Sistema rejeita com mensagem de campo obrigatório.
  
+<img width="1812" height="1810" alt="image" src="https://github.com/user-attachments/assets/9e2b2872-3bbb-4422-9414-d5a82195afe9" />
+
 ---
  
 ## Documentação da API — Cadastro de Pacientes
