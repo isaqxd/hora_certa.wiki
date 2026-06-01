@@ -11,13 +11,9 @@
 | **Índice Partição** | **Descrição**                                                    | **Resultado Esperado**                                               |
 | ------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------- |
 | **P1**              | Credenciais Corretas (Administrador padrão ou usuário existente) | Redirecionamento para o Dashboard / HTML de Sucesso                  |
-| ---                 | ---                                                              | ---                                                                  |
 | **P2**              | Identificador inexistente ou não cadastrado                      | HTML contendo mensagem de erro: "Credenciais inválidas."             |
-| ---                 | ---                                                              | ---                                                                  |
 | **P3**              | Senha incorreta para um identificador existente                  | HTML contendo mensagem de erro: "Credenciais inválidas."             |
-| ---                 | ---                                                              | ---                                                                  |
 | **P4**              | Conta Inativa                                                    | HTML contendo mensagem de erro: "Conta inativa. Entre em contato..." |
-| ---                 | ---                                                              | ---                                                                  |
 
 ####
 ####
@@ -248,13 +244,9 @@ Tabela de Decisão
 | **Condições**                      | **C1: Identificador em Branco** | **C2: Identificador Preenchido** | **C3: Identificador Preenchido** |
 | ---------------------------------- | ------------------------------- | -------------------------------- | -------------------------------- |
 | **Ações / Resultados**             | **Senha em Branco**             | **Senha em Branco**              | **Senha Preenchida**             |
-| ---                                | ---                             | ---                              | ---                              |
 | Exibe erro nativo no Identificador | **Sim (X)**                     | Não                              | Não                              |
-| ---                                | ---                             | ---                              | ---                              |
 | Exibe erro nativo na Senha         | Não                             | **Sim (X)**                      | Não                              |
-| ---                                | ---                             | ---                              | ---                              |
 | Envia o formulário HTTP para a API | Não                             | Não                              | **Sim (X)**                      |
-| ---                                | ---                             | ---                              | ---                              |
 
 Casos de Teste de Interface (Robot Framework syntax)
 
@@ -329,3 +321,49 @@ Open Browser \${URL_LOGIN} \${BROWSER} options=\${options}
 
 Maximize Browser Window
 ```
+
+<h2>Resultados da Execução</h2>
+<h3>Ambiente de Testes</h3>
+
+Item | Valor
+-- | --
+Ferramenta | Robot Framework
+Biblioteca | SeleniumLibrary
+Navegador | Firefox
+Ambiente | Localhost
+URL | http://localhost:8080/login
+Data de execução | 31/05/2026
+
+## **Resultados da Execução**
+
+### **Ambiente de Testes**
+
+| **Item**         | **Valor**                        |
+| ---------------- | -------------------------------- |
+| Ferramenta       | Robot Framework                  |
+| Biblioteca       | SeleniumLibrary                  |
+| Navegador        | Zen Browser (fork do Firefox)    |
+| Ambiente         | Localhost                        |
+| URL              | <http://localhost:8080/login>    |
+| Data de execução | 31/05/2026                       |
+
+### **Evidências dos Casos de Teste**
+
+| **Caso de Teste**        | **Resultado Esperado**         | **Resultado Obtido**           | **Status** |
+| ------------------------ | ------------------------------ | ------------------------------ | ---------- |
+| CT01 - Cadastro válido   | Cadastro realizado com sucesso | Cadastro realizado com sucesso | Aprovado   |
+| CT02 - Nome obrigatório  | Nome obrigatório               | Nome obrigatório               | Aprovado   |
+| CT03 - Email inválido    | Email inválido                 | Email inválido                 | Aprovado   |
+| CT04 - Senha inválida    | Senha inválida                 | Senha inválida                 | Aprovado   |
+| CT05 - Senhas diferentes | Senhas diferentes              | Senhas diferentes              | Aprovado   |
+
+
+### **Arquivos de Evidência da Execução**
+
+Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a execução da suíte de testes:
+
+| **Arquivo** | **Descrição**                           | **Link**                                                                                                                 |
+| ----------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://ava.catolica.edu.br/content/enforced/136093-GPE01_GPE17HB06T_GPE01N50037_2026/1/report.html) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://ava.catolica.edu.br/content/enforced/136093-GPE01_GPE17HB06T_GPE01N50037_2026/1/report.html) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://ava.catolica.edu.br/content/enforced/136093-GPE01_GPE17HB06T_GPE01N50037_2026/1/report.html) |
