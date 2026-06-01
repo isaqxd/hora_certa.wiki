@@ -577,18 +577,94 @@ pm.expect(text).to.include("alert alert-danger");
 ```
 ### **Relatório de Execução de Testes - API de Pacientes**
 
-- **Endpoint Testado:**
-```
-POST /login
-```
-- **Ambiente:** Localhost
-- **Data de execução:** 31/05/2026
+- **Endpoint testado:**
 
-Resumo dos resultados
+POST /pacientes
+
+- **Ambiente de testes:** Postman / Localhost
+- **Data de execução:** 01/06/2026
+
+#### **Casos de Teste e Evidências**
+
+- **CT01 - Ambos preenchidos (Sucesso)**
+  - _Resultado esperado:_ Criação do registro e redirecionamento para a listagem (/pacientes/lista?msg=salvo).  
+     JAVA
+  - _Resultado obtido:_ 200 OK (HTML renderizado contendo a listagem de usuários e alerta de sucesso).  
+     JAVA+ 1
+```html
+        <div class="alert alert-success">
+            <i class="fa-solid fa-circle-check"></i> Cadastro salvo com sucesso!
+        </div>
+```
+- Tela do sistema:
+
+IMAGEM
+
+- _Status:_ **Aprovado**
+- **CT02 - Nome do contato vazio (Erro)**
+  - _Resultado esperado:_ Impedimento do salvamento e retorno do erro "Erro ao salvar" injetado na classe alert-danger.  
+     JAVA+ 1
+  - _Resultado obtido:_ 200 OK com a string
+```html
+        <div class="alert alert-success">
+            <i class="fa-solid fa-circle-check"></i> Cadastro salvo com sucesso!
+        </div>
+```
+- Tela do sistema:
+
+IMAGEM
+
+
+- _Status:_ **Negado**
+- **CT03 - Telefone do contato vazio (Erro)**
+  - _Resultado esperado:_ Impedimento do salvamento e retorno do erro "Erro ao salvar" injetado na classe alert-danger.  
+     JAVA+ 1
+  - _Resultado obtido:_ 200 OK com a string  
+     JAVA+ 1
+```html
+        <div class="alert alert-success">
+            <i class="fa-solid fa-circle-check"></i> Cadastro salvo com sucesso!
+        </div>
+```
+- Tela do sistema:
+
+IMAGEM
+- _Status:_ **Negado**
+- **CT04 - Ambos vazios (Erro)**
+  - _Resultado esperado:_ Impedimento do salvamento e retorno do erro "Erro ao salvar" devido à incompletude dos campos obrigatórios cruzados.  
+     JAVA+ 1
+  - _Resultado obtido:_ 200 OK com a string
+```html
+        <div class="alert alert-success">
+            <i class="fa-solid fa-circle-check"></i> Cadastro salvo com sucesso!
+        </div>
+```
+
+- Tela do sistema:
+IMAGEM
+
+- _Status:_ **Negado**
+
+- **CT05 - Usuario Duplicado (Erro)**
+  - _Resultado esperado:_ Impedimento do salvamento e retorno do erro "PF ou e-mail já cadastrado no sistema." devido já existencia daquele atributo no sistema.
+     JAVA+ 1
+  - _Resultado obtido:_ 200 OK com a string
+```html
+        <div class="alert alert-danger">
+            <i class="fa-solid fa-circle-xmark"></i> CPF ou e-mail já cadastrado no sistema.
+        </div>
+```
+
+- Tela do sistema:
+IMAGEM
+
+- _Status:_ **Aprovado**
+
+**Resumo dos resultados**
 
 | **Total de Testes** | **Aprovados** | **Reprovados** |
 | ------------------- | ------------- | -------------- |
-| 4                   | 4             | 0              |
+| **5**               | **3**         | **2**          |
 | ---                 | ---           | ---            |
 
 ## **2\. UI 2 (Particionamento de Equivalência): Tela Novo Paciente (/pacientes/form.jsp)**
