@@ -1,9 +1,9 @@
 ## **1\. API 1 (Particionamento de Equivalência): POST /login**
 
 ### **Modelagem de Teste de API - Particionamento de Equivalência**
-
+```
 **Endpoint:** POST /login
-
+```
 **Payload Format:** x-www-form-urlencoded
 
 #### **Partições de Equivalência - Identificador e Senha**
@@ -42,9 +42,9 @@
   - **Resultado esperado:** Retorno da página /login.jsp com a mensagem "Conta inativa. Entre em contato com o administrador."
 
 ### **Documentação da API - Login de Usuário**
-
+```
 **Endpoint:** POST /login
-
+```
 **Descrição:** Autentica os usuários no sistema via e-mail ou CPF, validando contra o banco H2, controlando tentativas de login e bloqueios temporários.
 
 #### **Requisição**
@@ -63,9 +63,9 @@
   - **Body:** HTML contendo a estrutura &lt;div class="alert alert-danger"&gt; \${erro} &lt;/div&gt;
 
 ### **Implementação no Postman**
-
+```
 **POST** <http://localhost:8080/login>
-
+```
 #### **Configuração padrão da requisição**
 
 - **Headers:**
