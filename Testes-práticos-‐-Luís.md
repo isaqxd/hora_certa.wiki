@@ -322,18 +322,6 @@ Open Browser \${URL_LOGIN} \${BROWSER} options=\${options}
 Maximize Browser Window
 ```
 
-<h2>Resultados da Execução</h2>
-<h3>Ambiente de Testes</h3>
-
-Item | Valor
--- | --
-Ferramenta | Robot Framework
-Biblioteca | SeleniumLibrary
-Navegador | Firefox
-Ambiente | Localhost
-URL | http://localhost:8080/login
-Data de execução | 31/05/2026
-
 ## **Resultados da Execução**
 
 ### **Ambiente de Testes**
@@ -351,11 +339,10 @@ Data de execução | 31/05/2026
 
 | **Caso de Teste**        | **Resultado Esperado**         | **Resultado Obtido**           | **Status** |
 | ------------------------ | ------------------------------ | ------------------------------ | ---------- |
-| CT01 - Cadastro válido   | Cadastro realizado com sucesso | Cadastro realizado com sucesso | Aprovado   |
-| CT02 - Nome obrigatório  | Nome obrigatório               | Nome obrigatório               | Aprovado   |
-| CT03 - Email inválido    | Email inválido                 | Email inválido                 | Aprovado   |
-| CT04 - Senha inválida    | Senha inválida                 | Senha inválida                 | Aprovado   |
-| CT05 - Senhas diferentes | Senhas diferentes              | Senhas diferentes              | Aprovado   |
+| CT01 - Validar Erro Nativo Identificador Em Branco   | Bloqueio do envio com mensagem de validação nativa do campo (validationMessage) | Formulário retido pelo navegador; mensagem capturada com sucesso | Aprovado   |
+| CT02 - Validar Erro Nativo Senha Em Branco  | Bloqueio do envio com mensagem de validação nativa do campo senha (validationMessage)               | Formulário retido pelo navegador; mensagem capturada com sucesso               | Aprovado   |
+| CT03 - Identificador não Cadastrado (Credenciais Inválidas)    | Recarregamento da página exibindo a string "Credenciais inválidas." no elemento .alert-danger                 | HTTP 200 OK; Elemento <div class="alert alert-danger"> validado com o texto esperado                 | Negado   |
+| CT04 - Identificador com Conta Inativa    | Recarregamento da página exibindo a string "Conta inativa. Entre em contato com o administrador." no elemento .alert-danger                 | HTTP 200 OK; Elemento <div class="alert alert-danger"> contendo o texto esperado de inatividade                 | Negado   |
 
 
 ### **Arquivos de Evidência da Execução**
@@ -364,6 +351,6 @@ Os arquivos abaixo foram gerados automaticamente pelo Robot Framework após a ex
 
 | **Arquivo** | **Descrição**                           | **Link**                                                                                                                 |
 | ----------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://ava.catolica.edu.br/content/enforced/136093-GPE01_GPE17HB06T_GPE01N50037_2026/1/report.html) |
-| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://ava.catolica.edu.br/content/enforced/136093-GPE01_GPE17HB06T_GPE01N50037_2026/1/report.html) |
-| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://ava.catolica.edu.br/content/enforced/136093-GPE01_GPE17HB06T_GPE01N50037_2026/1/report.html) |
+| report.html | Resumo executivo da execução dos testes | [Abrir report.html](https://github.com/isaqxd/hora_certa/wiki/) |
+| log.html | Log detalhado da execução dos testes | [Abrir log.html](https://github.com/isaqxd/hora_certa/wiki/) |
+| output.xml | Resultado bruto da execução dos testes | [Abrir output.xml](https://github.com/isaqxd/hora_certa/wiki/) |
