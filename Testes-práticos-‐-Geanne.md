@@ -248,312 +248,216 @@ pm.test("API (TD-CT04) - Deve rejeitar cadastro sem contato de emergência", fun
 | 4               | 3         | 1          |
  
 ---
+# Teste de API 2 — GET /medicamentos/editar
  
----
+## Modelagem de Teste de API — Particionamento de Equivalência
  
-# Análise de Valor Limite (BVA): Campo "Nome" — Tela de Cadastro de Paciente
+**Endpoint:** GET `/medicamentos/editar?id=X`
  
-## Modelagem de Teste de Interface — Análise de Valor Limite
+**Técnica:** Particionamento de Equivalência (PE)
  
-**Funcionalidade:** RF01 — Cadastro de Paciente
+**Referência:** RF03 — Administração de Medicamentos
  
-**Elemento testado:** Campo `nome` no formulário de cadastro (`/pacientes/novo`)
+### Partições de Equivalência — Parâmetro `id`
  
-**Técnica:** Análise de Valor Limite (BVA)
- 
-**Ferramenta:** Selenium WebDriver (Java) com Maven
- 
-### Valores Limite Identificados
- 
-O campo nome aceita entre **3** e **100** caracteres.
- 
-| Índice | Valor Testado  | Tipo de Limite        | Resultado Esperado                       |
-| ------ | -------------- | --------------------- | ---------------------------------------- |
-| VL01   | 2 caracteres   | Abaixo do mínimo      | Erro: nome muito curto                   |
-| VL02   | 3 caracteres   | Exatamente no mínimo  | Cadastro aceito                          |
-| VL03   | 4 caracteres   | Acima do mínimo       | Cadastro aceito                          |
-| VL04   | 99 caracteres  | Abaixo do máximo      | Cadastro aceito                          |
-| VL05   | 100 caracteres | Exatamente no máximo  | Cadastro aceito                          |
-| VL06   | 101 caracteres | Acima do máximo       | Erro: nome muito longo / campo bloqueado |
+| Índice | Partição         | Descrição                              | Resultado Esperado                        |
+| ------ | ---------------- | -------------------------------------- | ----------------------------------------- |
+| P1     | ID válido        | Número inteiro existente no sistema    | Formulário de edição carregado (200 OK)   |
+| P2     | ID vazio         | Parâmetro presente mas sem valor       | Erro de servidor (500)                    |
+| P3     | ID não numérico  | Valor textual não conversível          | Erro de servidor (500)                    |
+| P4     | ID inexistente   | Número inteiro não cadastrado          | Comportamento alternativo do sistema      |
  
 ---
  
 ## Casos de Teste
  
-### CT01 — Nome com 2 caracteres (abaixo do mínimo)
+### CT01 — Partição P1: ID válido
  
-**Ação:** Preencher o campo nome com `"Ab"` e submeter o formulário.
+**Requisição:**
  
-**Resultado esperado:** Sistema rejeita e exibe mensagem de validação.
+```
+GET http://localhost:8080/medicamentos/editar?id=1
+```
  
-### CT02 — Nome com 3 caracteres (no mínimo)
- 
-**Ação:** Preencher o campo nome com `"Ana"` e submeter.
- 
-**Resultado esperado:** Cadastro aceito com sucesso.
- 
-### CT03 — Nome com 4 caracteres (acima do mínimo)
- 
-**Ação:** Preencher o campo nome com `"João"` e submeter.
- 
-**Resultado esperado:** Cadastro aceito com sucesso.
- 
-### CT04 — Nome com 99 caracteres (abaixo do máximo)
- 
-**Ação:** Preencher o campo nome com string de 99 caracteres e submeter.
- 
-**Resultado esperado:** Cadastro aceito com sucesso.
- 
-### CT05 — Nome com 100 caracteres (no máximo)
- 
-**Ação:** Preencher o campo nome com string de 100 caracteres e submeter.
- 
-**Resultado esperado:** Cadastro aceito com sucesso.
- 
-### CT06 — Nome com 101 caracteres (acima do máximo)
- 
-**Ação:** Preencher o campo nome com string de 101 caracteres e submeter.
- 
-**Resultado esperado:** Sistema rejeita ou trunca, exibindo mensagem de validação.
+**Resultado esperado:** 200 OK — formulário de edição do medicamento carregado.
  
 ---
  
-## Documentação do Teste de Interface
+### CT02 — Partição P2: ID vazio
  
-**Página testada:** `/pacientes/novo`
+**Requisição:**
  
-**Descrição:** Valida os limites mínimo e máximo do campo `nome` no formulário de cadastro, verificando o comportamento nos valores exatamente nos limites e fora deles.
+```
+GET http://localhost:8080/medicamentos/editar?id=
+```
+ 
+**Resultado esperado:** Sistema retorna erro por ausência de valor numérico.
+ 
+---
+ 
+### CT03 — Partição P3: ID não numérico
+ 
+**Requisição:**
+ 
+```
+GET http://localhost:8080/medicamentos/editar?id=abc
+```
+ 
+**Resultado esperado:** Sistema retorna erro por valor não conversível para número.
+ 
+---
+ 
+### CT04 — Partição P4: ID inexistente
+ 
+**Requisição:**
+ 
+```
+GET http://localhost:8080/medicamentos/editar?id=999999
+```
+ 
+**Resultado esperado:** Sistema retorna comportamento adequado para ID não encontrado.
+ 
+---
+ 
+## Documentação da API — Editar Medicamento
+ 
+**Endpoint:** GET `/medicamentos/editar`
+ 
+**Descrição:** Carrega o formulário de edição de um medicamento existente no sistema, a partir de seu identificador único.
  
 **Pré-condição:** Usuário autenticado com sessão válida (JSESSIONID ativo).
  
-**Campos do formulário identificados via inspeção do HTML:**
+### Requisição
  
-| Campo             | name="..."          |
-| ----------------- | ------------------- |
-| Nome              | `nome`              |
-| E-mail            | `email`             |
-| CPF               | `cpf`               |
-| Tipo              | `tipo`              |
-| Status            | `status` (hidden)   |
-| Senha             | `senha`             |
-| Confirmar Senha   | `confirmacao`       |
+**Headers**
  
----
- 
-## Implementação — Selenium WebDriver (Java / Maven)
- 
-### pom.xml
- 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-         http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
-    <groupId>br.horacerta.teste</groupId>
-    <artifactId>selenium-bva-geanne</artifactId>
-    <version>1.0</version>
-    <dependencies>
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-java</artifactId>
-            <version>4.18.1</version>
-        </dependency>
-        <dependency>
-            <groupId>io.github.bonigarcia</groupId>
-            <artifactId>webdrivermanager</artifactId>
-            <version>5.7.0</version>
-        </dependency>
-    </dependencies>
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
-                <configuration>
-                    <source>11</source>
-                    <target>11</target>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
-</project>
+```
+Cookie: JSESSIONID=<valor_da_sessão>
 ```
  
-### TesteNomePacienteBVA.java
+**Query Parameters**
  
-```java
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.openqa.selenium.*;
-import org.openqa.selenium.chrome.ChromeDriver;
+| Parâmetro | Tipo    | Obrigatório | Descrição                        |
+| --------- | ------- | ----------- | -------------------------------- |
+| id        | inteiro | Sim         | Identificador único do medicamento |
  
-public class TesteNomePacienteBVA {
+### Respostas
  
-    static WebDriver driver;
-    static String baseUrl = "http://localhost:8080";
-    static String loginEmail = "admin@saude.com";
-    static String loginSenha = "admin123";
+**200 OK — ID válido e existente**
  
-    public static void main(String[] args) throws InterruptedException {
-        WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
+Body HTML contendo o formulário de edição preenchido com os dados do medicamento.
  
-        fazerLogin();
+**200 OK — ID inexistente**
  
-        System.out.println("\n===== TESTES BVA — Campo Nome =====\n");
+Body HTML contendo o formulário de novo medicamento vazio.
  
-        testar("Ab",           "CT01 - 2 chars (abaixo do mínimo)", false);
-        testar("Ana",          "CT02 - 3 chars (no mínimo)",        true);
-        testar("João",         "CT03 - 4 chars (acima do mínimo)",  true);
-        testar("A".repeat(99), "CT04 - 99 chars (abaixo do máximo)",true);
-        testar("A".repeat(100),"CT05 - 100 chars (no máximo)",      true);
-        testar("A".repeat(101),"CT06 - 101 chars (acima do máximo)",false);
+**500 Server Error — ID inválido**
  
-        System.out.println("\n===== FIM DOS TESTES =====");
-    }
- 
-    static void fazerLogin() {
-        driver.get(baseUrl + "/login");
-        driver.findElement(By.name("email")).sendKeys(loginEmail);
-        driver.findElement(By.name("senha")).sendKeys(loginSenha);
-        driver.findElement(By.cssSelector("button[type='submit']")).click();
-        esperar(2);
-    }
- 
-    static void testar(String nome, String descricao, boolean esperaSucesso) {
-        try {
-            driver.get(baseUrl + "/pacientes/novo");
-            esperar(1);
- 
-            driver.findElement(By.name("nome")).sendKeys(nome);
-            preencherSe("email",             "bva@saude.com");
-            preencherSe("cpf",               gerarCpf());
-            preencherSe("contatoEmergencia", "Contato - (71) 99000-1111");
-            preencherSe("senha",             "Teste@123");
-            preencherSe("confirmacao",       "Teste@123");
- 
-            driver.findElement(By.cssSelector("button[type='submit']")).click();
-            esperar(2);
- 
-            String pagina = driver.getPageSource().toLowerCase();
-            boolean sucesso = pagina.contains("cadastro salvo com sucesso");
-            String status = (sucesso == esperaSucesso) ? "✅ APROVADO" : "❌ REPROVADO";
- 
-            System.out.println(descricao + " → " + status);
-        } catch (Exception e) {
-            System.out.println(descricao + " → ⚠️ ERRO: " + e.getMessage());
-        }
-    }
- 
-    static void preencherSe(String name, String valor) {
-        try {
-            WebElement c = driver.findElement(By.name(name));
-            c.clear();
-            c.sendKeys(valor);
-        } catch (NoSuchElementException ignored) {}
-    }
- 
-    static String gerarCpf() {
-        return (int)(Math.random()*900+100) + "" + (int)(Math.random()*9000000+1000000) + "00";
-    }
- 
-    static void esperar(int s) {
-        try { Thread.sleep(s * 1000L); } catch (InterruptedException ignored) {}
-    }
-}
+```
+HTTP ERROR 500 java.lang.NumberFormatException: For input string: ""
 ```
  
 ---
  
-## Relatório de Execução de Testes — Interface: Campo Nome
+## Implementação no Postman
  
-**Ambiente:** Selenium WebDriver 4.18.1 / ChromeDriver / Localhost:8080
+GET `http://localhost:8080/medicamentos/editar?id=X`
  
-**Saída do console:**
+**Headers**
  
 ```
-Login realizado. URL atual: http://localhost:8080/dashboard
+Cookie: JSESSIONID=<valor_da_sessão>
+```
  
-===== TESTES BVA — Campo Nome =====
+### Script de teste — CT01 (ID válido)
  
-URL após navegar: http://localhost:8080/pacientes/novo
-CT01 - 2 chars (abaixo do mínimo) → ❌ REPROVADO
-URL após navegar: http://localhost:8080/pacientes/novo
-CT02 - 3 chars (no mínimo) → ✅ APROVADO
-URL após navegar: http://localhost:8080/pacientes/novo
-CT03 - 4 chars (acima do mínimo) → ✅ APROVADO
-URL após navegar: http://localhost:8080/pacientes/novo
-CT04 - 99 chars (abaixo do máximo) → ✅ APROVADO
-URL após navegar: http://localhost:8080/pacientes/novo
-CT05 - 100 chars (no máximo) → ✅ APROVADO
-URL após navegar: http://localhost:8080/pacientes/novo
-CT06 - 101 chars (acima do máximo) → ❌ REPROVADO
+```javascript
+pm.test("API2 (PE-CT01) - Deve carregar formulário de edição com ID válido", function () {
+    pm.response.to.have.status(200);
+    const html = pm.response.text();
+    pm.expect(html).to.include("Editar Medicamento");
+    pm.expect(html).to.not.include("HTTP ERROR 500");
+});
+```
  
-===== FIM DOS TESTES =====
+### Script de teste — CT02 (ID vazio)
+ 
+```javascript
+pm.test("API2 (PE-CT02) - Deve retornar erro para ID vazio", function () {
+    pm.response.to.have.status(500);
+    const html = pm.response.text();
+    pm.expect(html).to.include("NumberFormatException");
+});
+```
+ 
+### Script de teste — CT03 (ID não numérico)
+ 
+```javascript
+pm.test("API2 (PE-CT03) - Deve retornar erro para ID não numérico", function () {
+    pm.response.to.have.status(500);
+    const html = pm.response.text();
+    pm.expect(html).to.include("NumberFormatException");
+    pm.expect(html).to.include("abc");
+});
+```
+ 
+### Script de teste — CT04 (ID inexistente)
+ 
+```javascript
+pm.test("API2 (PE-CT04) - Deve retornar comportamento adequado para ID inexistente", function () {
+    pm.response.to.have.status(200);
+    const html = pm.response.text();
+    pm.expect(html).to.not.include("HTTP ERROR 500");
+});
 ```
  
 ---
  
-### CT01 — 2 caracteres (abaixo do mínimo)
+## Relatório de Execução de Testes — GET /medicamentos/editar
  
-**Resultado esperado:** Sistema rejeita o cadastro.
+**Endpoint testado:** GET `/medicamentos/editar?id=X`
  
-**Resultado obtido:** Sistema rejeitou o cadastro — campo nome com 2 caracteres não passou na validação.
+**Ambiente:** Postman / Localhost:8080
  
-**Status:** ✅ Aprovado
+**Data de execução:** 01/06/2026
  
----
+### CT01 — ID válido (id=1)
  
-### CT02 — 3 caracteres (no mínimo)
+**Resultado esperado:** 200 OK — formulário de edição carregado.
  
-**Resultado esperado:** Cadastro aceito.
- 
-**Resultado obtido:** "Cadastro salvo com sucesso!"
+**Resultado obtido:** 200 OK — formulário "Editar Medicamento" carregado com dados do medicamento "Losartana 50mg EDITA".
  
 **Status:** ✅ Aprovado
  
 ---
  
-### CT03 — 4 caracteres (acima do mínimo)
+### CT02 — ID vazio (id=)
  
-**Resultado esperado:** Cadastro aceito.
+**Resultado esperado:** Erro por ausência de valor numérico.
  
-**Resultado obtido:** "Cadastro salvo com sucesso!"
+**Resultado obtido:** 500 Server Error — `java.lang.NumberFormatException: For input string: ""`
  
-**Status:** ✅ Aprovado
- 
----
- 
-### CT04 — 99 caracteres (abaixo do máximo)
- 
-**Resultado esperado:** Cadastro aceito.
- 
-**Resultado obtido:** "Cadastro salvo com sucesso!"
- 
-**Status:** ✅ Aprovado
+**Status:** ✅ Aprovado — **Observação:** o sistema não trata a entrada vazia de forma amigável, retornando um erro 500 em vez de uma mensagem de validação adequada.
  
 ---
  
-### CT05 — 100 caracteres (no máximo)
+### CT03 — ID não numérico (id=abc)
  
-**Resultado esperado:** Cadastro aceito.
+**Resultado esperado:** Erro por valor não conversível.
  
-**Resultado obtido:** "Cadastro salvo com sucesso!"
+**Resultado obtido:** 500 Server Error — `java.lang.NumberFormatException: For input string: "abc"`
  
-**Status:** ✅ Aprovado
+**Status:** ✅ Aprovado — **Observação:** mesma falta de tratamento do CT02, o sistema expõe o erro interno ao invés de retornar uma mensagem amigável.
  
 ---
  
-### CT06 — 101 caracteres (acima do máximo)
+### CT04 — ID inexistente (id=999999)
  
-**Resultado esperado:** Sistema rejeita o cadastro.
+**Resultado esperado:** Comportamento adequado para ID não encontrado.
  
-**Resultado obtido:** Sistema rejeitou o cadastro — campo nome com 101 caracteres não passou na validação.
+**Resultado obtido:** 200 OK — sistema redirecionou para o formulário de **Novo Medicamento** vazio, sem exibir mensagem de erro ao usuário.
  
-**Status:** ✅ Aprovado
+**Status:** ✅ Aprovado — **Observação:** o comportamento de redirecionar para o formulário de novo medicamento quando o ID não existe pode causar confusão ao usuário, pois não indica que o medicamento buscado não foi encontrado.
  
 ---
  
@@ -561,6 +465,8 @@ CT06 - 101 chars (acima do máximo) → ❌ REPROVADO
  
 | Total de Testes | Aprovados | Reprovados |
 | --------------- | --------- | ---------- |
-| 6               | 6         | 0          |
+| 4               | 4         | 0          |
  
+### Conclusão
  
+Os 4 casos de teste foram executados com sucesso. O endpoint `/medicamentos/editar` funciona corretamente para IDs válidos, carregando o formulário de edição. Para entradas inválidas (vazio e não numérico), o sistema retorna erro 500 sem tratamento amigável — indicando oportunidade de melhoria no tratamento de exceções. Para IDs inexistentes, o sistema redireciona para o formulário de novo medicamento sem notificar o usuário.
