@@ -12,11 +12,12 @@
  
 Os testes de API foram executados no Postman, enquanto os testes de interface foram automatizados com Robot Framework utilizando SeleniumLibrary.
  
-| Tipo      | Funcionalidade              | Técnica                    |
-| --------- | --------------------------- | -------------------------- |
-| API       | `POST /pacientes`           | Tabela de Decisão          |
+| Tipo      | Funcionalidade              | Técnica                         |
+| --------- | --------------------------- | ------------------------------- |
+| API       | `POST /pacientes`           | Tabela de Decisão               |
 | API       | `GET /medicamentos/editar`  | Particionamento de Equivalência |
-| Interface | Cadastro de Paciente        | Análise de Valor Limite (BVA) |
+| Interface | Cadastro de Paciente        | Análise de Valor Limite (BVA)   |
+| Interface | Lista de Pacientes          | Particionamento de Equivalência |
  
 ---
  
@@ -84,7 +85,7 @@ confirmacao=Teste@123
 ```
  
 **Resultado esperado:** Cadastro realizado com sucesso.
-
+ 
 <img width="1806" height="1744" alt="image" src="https://github.com/user-attachments/assets/e8dc5c2e-4bd8-45d7-b212-9b7f55e0f8f7" />
  
 ---
@@ -107,7 +108,6 @@ confirmacao=Teste@123
 **Resultado esperado:** Sistema rejeita com mensagem de campo obrigatório.
  
 <img width="1812" height="1810" alt="image" src="https://github.com/user-attachments/assets/7bd3e90c-ba0f-4422-bee7-53db9ba55873" />
-
 ---
  
 ### CT03 — CPF duplicado
@@ -126,7 +126,7 @@ confirmacao=Teste@123
 ```
  
 **Resultado esperado:** Sistema rejeita com mensagem "CPF ou e-mail já cadastrado no sistema."
-
+ 
 <img width="1810" height="1796" alt="image" src="https://github.com/user-attachments/assets/036127f1-c0b0-4b92-9f8a-08bb84f4c898" />
  
 ---
@@ -149,7 +149,6 @@ confirmacao=Teste@123
 **Resultado esperado:** Sistema rejeita com mensagem de campo obrigatório.
  
 <img width="1802" height="1798" alt="image" src="https://github.com/user-attachments/assets/f8088e90-65d7-4408-92b9-c819d9de4804" />
-
 ---
  
 ## Documentação da API — Cadastro de Pacientes
@@ -333,7 +332,6 @@ pm.test("API1 (TD-CT04) - Deve rejeitar cadastro sem contato de emergência", fu
 **Resultado esperado:** Comportamento adequado para ID não encontrado.
  
 <img width="1846" height="1730" alt="image" src="https://github.com/user-attachments/assets/40422848-8455-4441-9e2d-cd3311870efa" />
-
 ---
  
 ## Documentação da API — Editar Medicamento
@@ -469,18 +467,9 @@ Google Chrome 148
 ChromeDriver 148
 ```
  
-**Arquivo de teste:** `tests/geanne_tests.robot`
- 
-**Comando de execução:**
- 
-```bash
-source robot-env/bin/activate
-robot tests/geanne_tests.robot
-```
- 
 ---
  
-# Teste de Interface — Cadastro de Paciente (BVA)
+# Teste de Interface 1 — Cadastro de Paciente (BVA)
  
 ## Modelagem — Análise de Valor Limite
  
@@ -489,6 +478,15 @@ robot tests/geanne_tests.robot
 **Técnica:** Análise de Valor Limite (BVA)
  
 **Elemento testado:** Campo `nome` no formulário de cadastro de paciente
+ 
+**Arquivo de teste:** `tests/geanne_tests.robot`
+ 
+**Comando de execução:**
+ 
+```bash
+source robot-env/bin/activate
+robot tests/geanne_tests.robot
+```
  
 ### Valores Limite Identificados
  
@@ -526,7 +524,6 @@ O campo nome tem limite mínimo de **3** caracteres.
 **Status:** ✅ Aprovado
  
 <img width="2582" height="836" alt="image" src="https://github.com/user-attachments/assets/27fe39f4-5ea3-40ed-82de-ed35519239a8" />
-
 ---
  
 ## Implementação — Robot Framework
@@ -590,7 +587,7 @@ Abrir Navegador E Fazer Login
  
 ---
  
-## Relatório de Execução — Interface
+## Relatório de Execução — Interface 1
  
 **Ambiente:** Robot Framework / Localhost:8080
  
@@ -608,13 +605,149 @@ Geanne Tests                                                          | PASS |
  
 **Arquivos gerados:**
  
-| Arquivo     | Descrição                        |
-| ----------- | -------------------------------- |
-| output.xml  | Resultado bruto da execução      |
-| log.html    | Log detalhado da execução        |
-| report.html | Resumo executivo da execução     |
+| Arquivo     | Descrição                    |
+| ----------- | ---------------------------- |
+| output.xml  | Resultado bruto da execução  |
+| log.html    | Log detalhado da execução    |
+| report.html | Resumo executivo da execução |
  
-### Resumo dos Resultados — Interface
+### Resumo dos Resultados — Interface 1
+ 
+| Total de Testes | Aprovados | Reprovados |
+| --------------- | --------- | ---------- |
+| 2               | 2         | 0          |
+ 
+---
+ 
+---
+ 
+# Teste de Interface 2 — Lista de Pacientes (PE)
+ 
+## Modelagem — Particionamento de Equivalência
+ 
+**Tela testada:** `/pacientes/lista`
+ 
+**Técnica:** Particionamento de Equivalência (PE)
+ 
+**Elemento testado:** Tela de listagem de pacientes e usuários
+ 
+**Arquivo de teste:** `tests/geanne_pacientes_tests.robot`
+ 
+**Comando de execução:**
+ 
+```bash
+source robot-env/bin/activate
+robot tests/geanne_pacientes_tests.robot
+```
+ 
+### Partições de Equivalência
+ 
+| Classe | Condição | Resultado Esperado |
+| ------ | -------- | ------------------ |
+| Classe válida | Usuário autenticado acessa a lista | Tabela de pacientes carregada com colunas Nome, CPF e E-mail |
+| Classe válida | Botão de novo cadastro presente | Elemento de link para `/pacientes/novo` visível na tela |
+ 
+---
+ 
+## Casos de Teste
+ 
+### CT01 — Lista de pacientes deve carregar corretamente
+ 
+**Ação:** Acessar `/pacientes/lista` com usuário autenticado.
+ 
+**Resultado esperado:** Tela carrega com tabela contendo colunas Nome, CPF e E-mail.
+ 
+**Resultado obtido:** Tela carregou corretamente com a tabela e todas as colunas esperadas.
+ 
+**Status:** ✅ Aprovado
+ 
+---
+ 
+### CT02 — Botão de novo cadastro deve estar visível
+ 
+**Ação:** Acessar `/pacientes/lista` e verificar a presença do botão de novo cadastro.
+ 
+**Resultado esperado:** Elemento de link para `/pacientes/novo` visível na tela.
+ 
+**Resultado obtido:** Botão "Novo Cadastro" presente e acessível.
+ 
+**Status:** ✅ Aprovado
+ 
+---
+ 
+## Implementação — Robot Framework
+ 
+**Arquivo:** `tests/geanne_pacientes_tests.robot`
+ 
+```robot
+*** Settings ***
+Library         SeleniumLibrary
+Suite Setup     Abrir Navegador E Fazer Login
+Suite Teardown  Close Browser
+ 
+*** Variables ***
+${URL_BASE}     http://localhost:8080
+${BROWSER}      chrome
+${LOGIN}        admin@saude.com
+${SENHA}        Admin@123
+ 
+*** Test Cases ***
+ 
+CT01 - PE: Lista de pacientes deve carregar corretamente
+    [Documentation]    Classe válida: tela de pacientes carrega com a tabela
+    Go To    ${URL_BASE}/pacientes/lista
+    Wait Until Page Contains    Pacientes e Usuários    timeout=5s
+    Page Should Contain Element    xpath=//table
+    Page Should Contain    Nome
+    Page Should Contain    CPF
+    Page Should Contain    E-mail
+    Log    CT01 passou: lista de pacientes carregou corretamente
+ 
+CT02 - PE: Botão de novo cadastro deve estar visível
+    [Documentation]    Classe válida: botão de novo cadastro está presente e acessível
+    Go To    ${URL_BASE}/pacientes/lista
+    Wait Until Page Contains    Pacientes e Usuários    timeout=5s
+    Page Should Contain Element    xpath=//a[contains(@href,'/pacientes/novo')]
+    Log    CT02 passou: botão de novo cadastro está visível
+ 
+*** Keywords ***
+Abrir Navegador E Fazer Login
+    Open Browser    ${URL_BASE}/login    ${BROWSER}
+    Maximize Browser Window
+    Wait Until Page Contains Element    id=identificador    timeout=5s
+    Input Text    id=identificador    ${LOGIN}
+    Input Text    id=senha    ${SENHA}
+    Click Button    xpath=//button[@type='submit']
+    Wait Until Page Contains Element    xpath=//a[contains(@href,'/pacientes')]    timeout=5s
+```
+ 
+---
+ 
+## Relatório de Execução — Interface 2
+ 
+**Ambiente:** Robot Framework / Localhost:8080
+ 
+**Resultado da execução:**
+ 
+```
+Geanne Pacientes Tests
+==============================================================================
+CT01 - PE: Lista de pacientes deve carregar corretamente              | PASS |
+CT02 - PE: Botão de novo cadastro deve estar visível                  | PASS |
+==============================================================================
+Geanne Pacientes Tests                                                | PASS |
+2 tests, 2 passed, 0 failed
+```
+ 
+**Arquivos gerados:**
+ 
+| Arquivo     | Descrição                    |
+| ----------- | ---------------------------- |
+| output.xml  | Resultado bruto da execução  |
+| log.html    | Log detalhado da execução    |
+| report.html | Resumo executivo da execução |
+ 
+### Resumo dos Resultados — Interface 2
  
 | Total de Testes | Aprovados | Reprovados |
 | --------------- | --------- | ---------- |
@@ -624,13 +757,13 @@ Geanne Tests                                                          | PASS |
  
 # Resumo Geral
  
-| Tipo      | Funcionalidade             | Técnica          | Resultado  |
-| --------- | -------------------------- | ---------------- | ---------- |
-| API       | POST /pacientes            | Tabela de Decisão | 3✅ 1❌    |
-| API       | GET /medicamentos/editar   | PE               | 4✅        |
-| Interface | Cadastro de Paciente (BVA) | BVA              | 2✅        |
+| Tipo      | Funcionalidade           | Técnica           | Resultado |
+| --------- | ------------------------ | ----------------- | --------- |
+| API       | POST /pacientes          | Tabela de Decisão | 3✅ 1❌   |
+| API       | GET /medicamentos/editar | PE                | 4✅       |
+| Interface | Cadastro de Paciente     | BVA               | 2✅       |
+| Interface | Lista de Pacientes       | PE                | 2✅       |
  
 **Defeitos identificados:**
 - CT04 da API 1: sistema aceita cadastro de paciente sem contato de emergência
-- CT01 da Interface: sistema aceita nome com apenas 2 caracteres
- 
+- CT01 da Interface 1: sistema aceita nome com apenas 2 caracteres
