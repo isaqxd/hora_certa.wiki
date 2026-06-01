@@ -1,0 +1,337 @@
+# **Integrante 5 - Lídian**
+
+# **API 1 - Ativar Conta (Particionamento de Equivalência)**
+
+## **Endpoint**
+
+GET /pacientes/ativar?id=X
+
+## **Particionamento de Equivalência**
+
+| **Classe**                 | **Tipo** |
+| -------------------------- | -------- |
+| ID válido cadastrado       | Válida   |
+| ---                        | ---      |
+| ID inválido ou inexistente | Inválida |
+| ---                        | ---      |
+
+**Casos de Teste e Evidências**
+
+### **CT01 - ID válido**
+
+**Requisição executada:**
+
+GET <http://localhost:8080/pacientes/ativar?id=1>
+
+**Resultado esperado:**
+
+- Paciente ativado com sucesso.
+- Redirecionamento para a listagem de pacientes.
+
+**Resultado obtido:**
+
+- Status HTTP 200 OK.
+- Retorno da tela de login do sistema.
+- Não ocorreu o redirecionamento esperado para a listagem de pacientes.
+
+**Status:**
+
+Falhou
+
+**Evidência (Response Body - Postman):**
+
+- &lt;title&gt;Login - Sistema de Medicamentos&lt;/title&gt;
+
+### **CT02 - ID inválido**
+
+**Requisição executada:**
+
+GET <http://localhost:8080/pacientes/ativar?id=-999>
+
+**Resultado esperado:**
+
+- Exibição de mensagem informando que o paciente não foi encontrado.
+- Nenhuma alteração nos dados do sistema.
+
+**Resultado obtido:**
+
+- Status HTTP 200 OK.
+- Retorno da tela de login do sistema.
+- O sistema apresentou o mesmo comportamento para ID válido e inválido.
+
+**Status:**
+
+Falhou
+
+**Evidência (Response Body - Postman):**
+
+- &lt;title&gt;Login - Sistema de Medicamentos&lt;/title&gt;
+
+### **Conclusão da Execução**
+
+Durante a execução dos testes do endpoint /pacientes/ativar, observou-se que tanto para um ID válido quanto para um ID inválido o sistema retornou Status HTTP 200 OK e exibiu a tela de login. Dessa forma, não foi possível validar o comportamento esperado da funcionalidade de ativação de pacientes. O resultado indica que a execução da funcionalidade pode estar condicionada à autenticação da sessão do usuário.
+
+
+## **Ativar Paciente**
+
+### **Endpoint**
+
+GET /pacientes/ativar?id=X
+
+### **Descrição**
+
+Responsável por ativar um paciente previamente cadastrado no sistema.
+
+### **Requisição**
+
+#### **Query String**
+
+| **Parâmetro** | **Valor** |
+| ------------- | --------- |
+| id            | 2         |
+| ---           | ---       |
+
+## **Implementação no Postman**
+
+### **Requisição**
+
+GET [http://localhost:8080/pacientes/ativar?id=](http://localhost:8080/pacientes/ativar?id=1)2
+
+### **Testes (Postman)**
+
+pm.test("Status code deve ser 200", function () {
+
+pm.response.to.have.status(200);
+
+});
+
+pm.test("Validar retorno da tela de login", function () {
+
+var htmlTexto = pm.response.text();
+
+pm.expect(htmlTexto).to.include("Login - Sistema de Medicamentos");
+
+});
+
+## **Relatório de Execução de Testes - API Ativar Paciente**
+
+### **Endpoint testado**
+
+GET /pacientes/ativar?id=2
+
+### **Ambiente de testes**
+
+Ferramenta: Postman
+
+Ambiente: Localhost
+
+Base URL: [http://localhost:8080](http://localhost:8080/)
+
+### **Resultado Esperado**
+
+- Paciente ativado.
+- Redirecionamento para a lista de pacientes.
+
+### **Resultado Obtido**
+
+- Status HTTP 200 OK.
+- Retorno da tela de login do sistema.
+
+### **Status**
+
+Falhou
+
+### **Evidência**
+
+Resposta HTML contendo:
+
+
+# **API 2 - Excluir Medicamento (Particionamento de Equivalência)**
+
+## **Endpoint**
+
+GET /medicamentos/excluir?id=X
+
+## **Particionamento de Equivalência**
+
+| **Classe**                 | **Tipo** |
+| -------------------------- | -------- |
+| ID válido cadastrado       | Válida   |
+| ---                        | ---      |
+| ID inválido ou inexistente | Inválida |
+| ---                        | ---      |
+
+## **Casos de Teste e Evidências**
+
+### **CT01 - ID válido**
+
+**Requisição executada:**
+
+GET <http://localhost:8080/medicamentos/excluir?id=1>
+
+**Resultado esperado:**
+
+- Medicamento excluído com sucesso.
+- Redirecionamento para /medicamentos/lista?msg=excluido.
+
+**Resultado obtido:**
+
+- Status HTTP 200 OK.
+- Retorno da tela de login do sistema.
+- Não ocorreu o redirecionamento esperado para a listagem de medicamentos.
+
+**Status:**
+
+Falhou
+
+**Evidência (Response Body - Postman):**
+
+&lt;title&gt;Login - Sistema de Medicamentos&lt;/title&gt;
+
+### **CT02 - ID inválido**
+
+**Requisição executada:**
+
+GET <http://localhost:8080/medicamentos/excluir?id=-999>
+
+**Resultado esperado:**
+
+- Exibição de mensagem informando que o medicamento não foi encontrado.
+- Nenhuma exclusão realizada.
+
+**Resultado obtido:**
+
+- Status HTTP 200 OK.
+- Retorno da tela de login do sistema.
+- O sistema apresentou o mesmo comportamento para ID válido e inválido.
+
+**Status:**
+
+Falhou
+
+**Evidência (Response Body - Postman):**
+
+&lt;title&gt;Login - Sistema de Medicamentos&lt;/title&gt;
+
+### **Conclusão da Execução**
+
+Durante a execução dos testes do endpoint /medicamentos/excluir, observou-se que tanto para um ID válido quanto para um ID inválido o sistema retornou Status HTTP 200 OK e exibiu a tela de login. Dessa forma, não foi possível validar o comportamento esperado da funcionalidade de exclusão de medicamentos. O resultado indica que a execução da funcionalidade pode estar condicionada à autenticação da sessão do usuário.
+
+
+
+# **UI 1 - Lista de Pacientes (Tabela de Decisão)**
+
+## **Tela**
+
+/pacientes/lista.jsp
+
+## **Tabela de Decisão**
+
+| **Condição / Regra**           | **CT01** | **CT02** |
+| ------------------------------ | -------- | -------- |
+| Lista vazia                    | S        | N        |
+| ---                            | ---      | ---      |
+| Lista com registros            | N        | S        |
+| ---                            | ---      | ---      |
+| Exibir mensagem de lista vazia | S        | N        |
+| ---                            | ---      | ---      |
+| Exibir tabela de pacientes     | N        | S        |
+| ---                            | ---      | ---      |
+
+## **Casos de Teste**
+
+### **CT01 - Lista vazia**
+
+Pré-condição:
+
+- Não existem pacientes cadastrados.
+
+Resultado esperado:
+
+- Exibição de mensagem informando que não existem pacientes cadastrados.
+
+### **CT02 - Lista com registros**
+
+Pré-condição:
+
+- Existem pacientes cadastrados.
+
+Resultado esperado:
+
+- Exibição da tabela de pacientes.
+
+## **Relatório de Execução**
+
+### **Tela testada**
+
+<http://localhost:8080/pacientes/lista>
+
+### **Resultado Esperado**
+
+- Exibir tabela contendo os pacientes cadastrados.
+
+### **Resultado Obtido**
+
+- A tabela foi exibida corretamente.
+- Os registros cadastrados foram apresentados.
+
+### **Status**
+
+Passou
+
+# **UI 2 - Lista de Medicamentos (Particionamento de Equivalência)**
+
+## **Tela**
+
+/medicamentos/lista.jsp
+
+## **Particionamento de Equivalência**
+
+| **Classe**          | **Tipo** |
+| ------------------- | -------- |
+| Medicamento Ativo   | Válida   |
+| ---                 | ---      |
+| Medicamento Inativo | Válida   |
+| ---                 | ---      |
+
+## **Casos de Teste**
+
+### **CT01 - Medicamento Ativo**
+
+Pré-condição:
+
+- Existe medicamento com status Ativo.
+
+Resultado esperado:
+
+- Exibição do badge verde.
+- Exibição do texto "Ativo".
+
+### **CT02 - Medicamento Inativo**
+
+Pré-condição:
+
+- Existe medicamento com status Inativo.
+
+Resultado esperado:
+
+- Exibição do badge vermelho.
+- Exibição do texto "Inativo".
+
+## **Relatório de Execução**
+
+### **Tela testada**
+
+<http://localhost:8080/medicamentos/lista>
+
+### **Resultado Esperado**
+
+- Exibição do badge de status ativo.
+
+### **Resultado Obtido**
+
+- Badge de status ativo exibido corretamente na tela.
+
+### **Status**
+
+Passou  
