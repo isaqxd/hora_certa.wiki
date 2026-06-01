@@ -332,6 +332,8 @@ pm.test("API1 (TD-CT04) - Deve rejeitar cadastro sem contato de emergência", fu
  
 **Resultado esperado:** Comportamento adequado para ID não encontrado.
  
+<img width="1846" height="1730" alt="image" src="https://github.com/user-attachments/assets/40422848-8455-4441-9e2d-cd3311870efa" />
+
 ---
  
 ## Documentação da API — Editar Medicamento
