@@ -401,7 +401,7 @@ UI-LUCAS-01 - Deve Disparar Confirm Ao Clicar Em Desativar Pacient... | PASS |
 ---
 
 ## Evidência
-<img width="577" height="51" alt="image" src="https://github.com/user-attachments/assets/c2ea5d98-e870-47f7-9231-db00221364b9" />
+<img width="998" height="286" alt="Captura de tela 2026-05-31 234814" src="https://github.com/user-attachments/assets/8dd6886e-a75b-4bf5-81b7-d11444907828" />
 
 
 ---
